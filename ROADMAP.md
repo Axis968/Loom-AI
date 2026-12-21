@@ -1,5 +1,12 @@
 # Loom AI — Development roadmap
 
+> **Statut au 2026-12-21** : le prototype LOOM Micro v0.1 (MoE Transformer
+> PyTorch, stockage d'experts indépendant, quantification, entraînement et
+> génération locaux, benchmarks mesurés) a été intégré au dépôt — voir
+> [README.md](README.md) et [docs/BENCHMARKS.md](docs/BENCHMARKS.md). La
+> feuille de route ci-dessous reste le cadre de départ ; toutes les cases ne
+> sont pas cochées pour autant.
+
 This roadmap describes **proposed work**, not completed features.
 
 ## Phase 0 — Foundation

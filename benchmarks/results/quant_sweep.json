@@ -1,0 +1,120 @@
+{
+  "checkpoint": "runs\\micro_moe\\checkpoints\\latest.pt",
+  "checkpoint_step": 2000,
+  "device": "cuda",
+  "setup": {
+    "seq_len": 128,
+    "batch_size": 2,
+    "batches": 16,
+    "group_size": 64,
+    "cache_max_entries": 64,
+    "seed": 1337,
+    "val_fraction": 0.05
+  },
+  "results": [
+    {
+      "stage": "fp32",
+      "quant_bits": 0,
+      "store_dtype": "float32",
+      "store_bytes": 293798619,
+      "expert_bytes": 251678208,
+      "val_ce_loss": 3.6252237260341644,
+      "val_loss_with_aux": 3.635788843035698,
+      "val_ppl": 37.53311538696289,
+      "eval_seconds": 3.1414507999943453,
+      "export_seconds": 0.17250260000582784,
+      "cache": {
+        "capacity": 64,
+        "max_bytes": 3686268928,
+        "expert_bytes": 3932160,
+        "dtype": "float32",
+        "loaded": 64,
+        "hits": 960,
+        "misses": 64,
+        "loads": 64,
+        "evictions": 0,
+        "resident_bytes": 251658240
+      },
+      "expert_bytes_vs_fp32": 1.0,
+      "val_ce_delta_vs_fp32": 0.0
+    },
+    {
+      "stage": "fp16",
+      "quant_bits": 0,
+      "store_dtype": "float16",
+      "store_bytes": 146915003,
+      "expert_bytes": 125849088,
+      "val_ce_loss": 3.6252939999103546,
+      "val_loss_with_aux": 3.63585889339447,
+      "val_ppl": 37.5357551574707,
+      "eval_seconds": 1.1995897000015248,
+      "export_seconds": 0.1567434000025969,
+      "cache": {
+        "capacity": 64,
+        "max_bytes": 3645374464,
+        "expert_bytes": 3932160,
+        "dtype": "float32",
+        "loaded": 64,
+        "hits": 960,
+        "misses": 64,
+        "loads": 64,
+        "evictions": 0,
+        "resident_bytes": 251658240
+      },
+      "expert_bytes_vs_fp32": 0.500039669703942,
+      "val_ce_delta_vs_fp32": 7.027387619018555e-05
+    },
+    {
+      "stage": "int8",
+      "quant_bits": 8,
+      "store_dtype": "float16",
+      "store_bytes": 87967931,
+      "expert_bytes": 66902016,
+      "val_ce_loss": 3.6256984174251556,
+      "val_loss_with_aux": 3.6362637877464294,
+      "val_ppl": 37.55093765258789,
+      "eval_seconds": 1.2701712999987649,
+      "export_seconds": 0.19370119999803137,
+      "cache": {
+        "capacity": 64,
+        "max_bytes": 3644325888,
+        "expert_bytes": 3932160,
+        "dtype": "float32",
+        "loaded": 64,
+        "hits": 960,
+        "misses": 64,
+        "loads": 64,
+        "evictions": 0,
+        "resident_bytes": 251658240
+      },
+      "expert_bytes_vs_fp32": 0.26582363459930547,
+      "val_ce_delta_vs_fp32": 0.00047469139099121094
+    },
+    {
+      "stage": "int4",
+      "quant_bits": 4,
+      "store_dtype": "float16",
+      "store_bytes": 56510651,
+      "expert_bytes": 35444736,
+      "val_ce_loss": 3.6275409907102585,
+      "val_loss_with_aux": 3.6381045281887054,
+      "val_ppl": 37.62019729614258,
+      "eval_seconds": 2.6710890000031213,
+      "export_seconds": 6.373224599999958,
+      "cache": {
+        "capacity": 64,
+        "max_bytes": 3644325888,
+        "expert_bytes": 3932160,
+        "dtype": "float32",
+        "loaded": 64,
+        "hits": 960,
+        "misses": 64,
+        "loads": 64,
+        "evictions": 0,
+        "resident_bytes": 251658240
+      },
+      "expert_bytes_vs_fp32": 0.14083355202529096,
+      "val_ce_delta_vs_fp32": 0.002317264676094055
+    }
+  ]
+}

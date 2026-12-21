@@ -34,4 +34,4 @@ Thanks for helping build Loom AI.
 Implement hardware detection for Ryzen 7 5700X / RTX 3050 8 GB / 16 GB RAM. Return structured data; do not assume sensors or APIs are always available.
 
 ## Licensing
-A license is not yet chosen. Until then, seek maintainer approval before contributing code intended for redistribution; maintainers should add a license early.
+The code is released under the MIT License (see [LICENSE](LICENSE), added 2026-12-21). By contributing, you agree that your contributions are licensed under the same terms. Third-party corpora and dependencies keep their own licenses.

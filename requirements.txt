@@ -1,0 +1,9 @@
+# PyTorch CUDA on Windows (RTX 50 / sm_120): install from https://download.pytorch.org/whl/cu128 first
+torch>=2.7
+numpy>=1.26
+tokenizers>=0.20,<1.0
+safetensors>=0.4
+psutil>=5.9
+pyyaml>=6.0
+tqdm>=4.66
+pytest>=8.0
