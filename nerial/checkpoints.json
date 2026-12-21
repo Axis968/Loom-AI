@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "tag": "nerial-phase1-v1",
+  "repo": "Axis968/Loom-AI",
+  "assets": [
+    {
+      "file": "initial.pt",
+      "bytes": 60423910,
+      "sha256": "9af4397bed8cee065feb2a2d90cd76568137c149e6e325b8722cc3f9c789582a",
+      "model": "Nerial-Sanity",
+      "seed": 73,
+      "step": 0,
+      "config": {
+        "name": "Nerial-Sanity",
+        "d": 384,
+        "l": 10,
+        "h": 6,
+        "k": 2,
+        "f": 960,
+        "vocab": 260,
+        "context": 128,
+        "theta": 10000,
+        "tie": true,
+        "checkpoint": false,
+        "attention": "sdpa"
+      },
+      "tokenizer_sha256": "bc5d797f8a8d16d946eb4d74350b1dc5168603c554def49169c2fa287013edb6",
+      "dataset_sha256": "57843fa3a92ca5518cf672a0382c034bab42fa1db4af9dca904db85c1495e082",
+      "origin_head": "8c7f6d44c1ef76d04e91a68d9b0e536473356d4b",
+      "origin_dirty": true,
+      "origin_source_sha256": "c7354fbe9fa5895e93af18ed9ca0f607e1f5615032f6f34f899034702d8a7bfc"
+    }
+  ]
+}

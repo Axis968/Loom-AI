@@ -1,0 +1,9 @@
+# Mesures v1
+
+Une expérience = un dossier neuf nommé par machine, précision et identifiant. benchmark.json contient schema, model, config, seed, commit (HEAD local ou null hors dépôt), dirty, source_sha256, initial_sha256, tokenizer_sha256, dataset_sha256, python, torch, os, cuda, xpu, device, precision, threads, optimizer, lr, batch, tokens, seconds, tokens_per_second, peak_process_bytes, peak_device_bytes, loss, errors et verified. Conserver le manifeste original en cas de copie hors Git. Pour un essai formel imposer un commit commun propre et archiver aussi versions des pilotes et dépendances. Les mesures impossibles restent nulles.
+
+Trois mises à jour AdamW, batch 1, LR 0,0003, clip 1, contexte 128. Chrono perf_counter du calcul de chaque mise à jour, synchronisation accélérateur comprise, sans préchauffage séparé. Hors lancement, I/O, reprise, contrôle des paramètres et génération. Débit = somme des cibles / somme des durées. Pic du working set du processus Windows, pic des allocations PyTorch sur accélérateur si accessible. Ni VRAM totale ni mémoire système complète. train.jsonl contient step, tokens cumulés, loss avant mise à jour, grad_norm avant clipping, seconds du pas, resumed.
+
+evaluation.json contient schema, task, split, max_error absolue du cache sur les deux dernières positions et generated (8 IDs). Comparaison FP32 en eval, tolérances absolue et relative 0,0002. Le test AMP concerne les mises à jour. Une exception invalide la série. Un rapport sans évaluation réussie ne valide pas le chemin complet.
+
+Pour comparer les matériels, fixer les empreintes, utiliser FP32 en premier puis isoler les précisions. Prévoir ensuite préchauffage, au moins trois répétitions, médiane et dispersion sur fenêtres variées et budget identique. Ne pas extrapoler aux tailles supérieures.

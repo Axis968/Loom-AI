@@ -30,8 +30,20 @@ Thanks for helping build Loom AI.
 - Work on one milestone at a time.
 - Report blockers succinctly.
 
-## Initial task idea
-Implement hardware detection for Ryzen 7 5700X / RTX 3050 8 GB / 16 GB RAM. Return structured data; do not assume sensors or APIs are always available.
+## Nérial collaboration
+
+| Branch | Scope |
+|---|---|
+| main | Reviewed releases only |
+| develop | Integration and CPU CI |
+| research/nerial | Model, tokenizer and tests |
+| infra/distributed | Offline worker contract and aggregation |
+| train/nerial | Training and CUDA measurements |
+| data/nerial | Dataset validation and provenance |
+
+Use the same release commit for comparable runs. For changes, branch from current develop, coordinate ownership and open a PR back to develop. Update shared branches only by fast-forward or reviewed merges. Promote develop to main by PR after CPU checks and review. Never force-push. See [team protocol](nerial/docs/TEAM-PROTOCOL.md).
+
+Run `python -m unittest discover -s nerial/tests -v` and, with Micro dependencies, `python -m pytest -q tests`. Inspect the staged diff and file list. Keep raw logs, weights, credentials, hidden tests and corpora outside Git. Only share sanitized metrics. Changes to reference data require a new version and reviewed digests.
 
 ## Licensing
 The code is released under the MIT License (see [LICENSE](LICENSE), added 2026-12-21). By contributing, you agree that your contributions are licensed under the same terms. Third-party corpora and dependencies keep their own licenses.
