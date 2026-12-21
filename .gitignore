@@ -42,3 +42,23 @@ datasets/
 data/raw/
 data/processed/
 runs/
+
+# Nerial / local artifacts
+.venv*/
+*.ckpt
+*.bin
+*.onnx
+*.zip
+*.parquet
+*.arrow
+*.jsonl
+!nerial/data/smoke.jsonl
+nerial/data/*
+!nerial/data/smoke.jsonl
+checkpoints/
+wandb/
+logs/
+private/
+hidden_tests/
+*.pfx
+*.p12

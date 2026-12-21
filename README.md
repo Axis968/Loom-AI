@@ -1,4 +1,23 @@
-# LOOM AI — LOOM Micro v0.1
+# Loom AI
+
+Loom AI réunit deux expériences sur le coût des modèles de langage. **Nérial Phase 1** mesure la reproductibilité d’un décodeur dense. **LOOM Micro v0.1** explore l’activation sélective et le chargement à la demande des experts.
+
+## Démarrer avec Nérial
+
+1. Suivre [l’installation Windows](nerial/docs/WINDOWS.md) depuis un clone propre.
+2. Exécuter `python -m unittest discover -s nerial/tests -v`. Aucun poids à télécharger pour les tests.
+3. Vérifier [le manifeste](nerial/checkpoints.json) et récupérer l’initialisation de la release une fois publiée.
+4. Lancer une tâche avec le [Loom Distributed Engine](nerial/docs/TEAM-PROTOCOL.md). Les machines exécutent des essais indépendants et échangent les rapports hors ligne.
+
+| Modèle | Paramètres uniques | Validation locale initiale |
+|---|---:|---|
+| Sanity | 15 099 264 | Trois pas CPU, sauvegarde et reprise |
+| Validation | 126 060 288 | Comptage sur meta |
+| Base | 504 052 480 | Comptage sur meta |
+
+L’initialisation Sanity ne possède aucune compétence linguistique démontrée. Les mesures historiques GPU de Micro ci-dessous ne valident pas Nérial. [Architecture](nerial/docs/ARCHITECTURE.md) · [Données](nerial/docs/DATASET-SPEC.md) · [Mesures](nerial/docs/BENCHMARK-SPEC.md) · [Contribuer](CONTRIBUTING.md)
+
+## LOOM Micro v0.1
 
 LOOM AI est une architecture neuronale modulaire et adaptative pensée pour
 l'efficacité matérielle et la portabilité : un Transformer décodeur à
@@ -103,10 +122,7 @@ Sur une machine sans GPU NVIDIA : installer d'abord `torch` CPU depuis
 Pour reprendre un entraînement : ajouter `--resume runs\micro_moe\checkpoints\latest.pt`
 (avec le même `--config` et de préférence `--steps` supérieur).
 
-Le jeton GitHub utilisé pour ce dépôt n'avait pas le scope `workflow` : le
-workflow CI est donc conservé dans [`ci/github-actions.yml`](ci/github-actions.yml).
-Pour l'activer : `gh auth refresh -s workflow`, puis copier le fichier vers
-`.github/workflows/ci.yml` et pousser.
+Le workflow CPU est défini dans [CI](.github/workflows/ci.yml). La copie historique dans ci/ reste disponible pour référence.
 
 ## Résultats mesurés (RTX 5060 8 Go, 2 000 pas)
 

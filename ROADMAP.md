@@ -1,5 +1,17 @@
 # Loom AI — Development roadmap
 
+## Nérial
+
+- [x] CPU Sanity, tests de reprise, trois configurations et manifeste SHA-256.
+- [x] Coordination hors ligne des tâches et contrôle des rapports.
+- [ ] Intégrer la PR, vérifier les deux jobs Actions et publier l’initialisation vérifiée.
+- [ ] Comparer les trois postes sur le même commit, documenter VRAM et erreurs CUDA/XPU.
+- [ ] Valider provenance, déduplication, séparation train/dev, tokenizer et budgets.
+- [ ] Mesurer Validation sur un essai borné avant toute décision concernant Base.
+- [ ] Évaluer les coûts de communication avant un entraînement multi-machine. Mesurer le bénéfice du MoE face au dense.
+
+## Historique Micro et feuille de route initiale
+
 > **Statut au 2026-12-21** : le prototype LOOM Micro v0.1 (MoE Transformer
 > PyTorch, stockage d'experts indépendant, quantification, entraînement et
 > génération locaux, benchmarks mesurés) a été intégré au dépôt — voir
