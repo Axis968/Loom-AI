@@ -1,0 +1,30 @@
+{
+  "reference": "Qwen3 8B via Ollama (benchmark reference only)",
+  "timestamp_utc": "2026-12-20T23:27:39.143671+00:00",
+  "url": "http://127.0.0.1:11434",
+  "model": "qwen3:8b",
+  "prompt": "Explique en une phrase ce qu'est un transformeur.",
+  "num_predict": 64,
+  "runs": [
+    {
+      "run": 0,
+      "wall_seconds": 107.06238529999973,
+      "eval_count": 64,
+      "eval_duration_s": 30.836193,
+      "tokens_per_sec_eval": 2.0754831830245712,
+      "total_duration_s": 106.9897311,
+      "prompt_eval_count": 22,
+      "response": ""
+    },
+    {
+      "run": 1,
+      "wall_seconds": 0.882918499999505,
+      "eval_count": 64,
+      "eval_duration_s": 0.852703,
+      "tokens_per_sec_eval": 75.05544134358622,
+      "total_duration_s": 0.8806399,
+      "prompt_eval_count": 22,
+      "response": ""
+    }
+  ]
+}

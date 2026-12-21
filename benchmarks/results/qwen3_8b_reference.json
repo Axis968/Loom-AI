@@ -1,0 +1,43 @@
+{
+  "reference": "Qwen3 8B via Ollama (benchmark reference only)",
+  "timestamp_utc": "2026-12-20T23:27:55.675643+00:00",
+  "url": "http://127.0.0.1:11434",
+  "model": "qwen3:8b",
+  "prompt": "Explique en une phrase ce qu'est un transformeur.",
+  "num_predict": 64,
+  "runs": [
+    {
+      "run": 0,
+      "wall_seconds": 2.781713899996248,
+      "eval_count": 42,
+      "eval_duration_s": 0.626325,
+      "tokens_per_sec_eval": 67.05783738474435,
+      "total_duration_s": 2.707811,
+      "prompt_eval_count": 28,
+      "response": "Un transformateur est un appareil électromagnétique qui permet de modifier le niveau de tension d'un courant alternatif en utilisant l'induction électromagnétique entre deux bobines.",
+      "thinking": null
+    },
+    {
+      "run": 1,
+      "wall_seconds": 0.5828338999999687,
+      "eval_count": 42,
+      "eval_duration_s": 0.556576,
+      "tokens_per_sec_eval": 75.46139251422987,
+      "total_duration_s": 0.581037,
+      "prompt_eval_count": 28,
+      "response": "Un transformateur est un appareil électromagnétique qui permet de modifier le niveau de tension d'un courant alternatif en utilisant l'induction électromagnétique entre deux bobines.",
+      "thinking": null
+    },
+    {
+      "run": 2,
+      "wall_seconds": 0.588496500000474,
+      "eval_count": 42,
+      "eval_duration_s": 0.566267,
+      "tokens_per_sec_eval": 74.16995869439681,
+      "total_duration_s": 0.5869702,
+      "prompt_eval_count": 28,
+      "response": "Un transformateur est un appareil électromagnétique qui permet de modifier le niveau de tension d'un courant alternatif en utilisant l'induction électromagnétique entre deux bobines.",
+      "thinking": null
+    }
+  ]
+}

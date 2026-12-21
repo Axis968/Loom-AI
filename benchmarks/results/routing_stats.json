@@ -1,0 +1,148 @@
+{
+  "checkpoint": "runs\\micro_moe\\checkpoints\\latest.pt",
+  "step": 2000,
+  "device": "cuda",
+  "tokens_per_batch": 1024,
+  "batches": 4,
+  "top_k": 2,
+  "per_layer": [
+    {
+      "layer": 0,
+      "expert_assignments": [
+        1518,
+        859,
+        1034,
+        578,
+        998,
+        1399,
+        655,
+        1151
+      ],
+      "active_experts": 8,
+      "max_over_min": 2.6262974739074707,
+      "usage_entropy_nats": 2.033184766769409,
+      "usage_entropy_frac": 0.9777551907230265
+    },
+    {
+      "layer": 1,
+      "expert_assignments": [
+        1264,
+        1072,
+        1102,
+        826,
+        1063,
+        992,
+        1305,
+        568
+      ],
+      "active_experts": 8,
+      "max_over_min": 2.2975351810455322,
+      "usage_entropy_nats": 2.0539772510528564,
+      "usage_entropy_frac": 0.9877542620167145
+    },
+    {
+      "layer": 2,
+      "expert_assignments": [
+        1310,
+        1001,
+        905,
+        1152,
+        1099,
+        822,
+        1210,
+        693
+      ],
+      "active_experts": 8,
+      "max_over_min": 1.8903318643569946,
+      "usage_entropy_nats": 2.0608558654785156,
+      "usage_entropy_frac": 0.99106217631432
+    },
+    {
+      "layer": 3,
+      "expert_assignments": [
+        903,
+        886,
+        1285,
+        882,
+        1028,
+        1189,
+        940,
+        1079
+      ],
+      "active_experts": 8,
+      "max_over_min": 1.456916093826294,
+      "usage_entropy_nats": 2.0701746940612793,
+      "usage_entropy_frac": 0.9955435855630884
+    },
+    {
+      "layer": 4,
+      "expert_assignments": [
+        1016,
+        1211,
+        1277,
+        1001,
+        1159,
+        788,
+        807,
+        933
+      ],
+      "active_experts": 8,
+      "max_over_min": 1.6205583810806274,
+      "usage_entropy_nats": 2.0657148361206055,
+      "usage_entropy_frac": 0.993398847257622
+    },
+    {
+      "layer": 5,
+      "expert_assignments": [
+        761,
+        1002,
+        1177,
+        1122,
+        1171,
+        906,
+        944,
+        1109
+      ],
+      "active_experts": 8,
+      "max_over_min": 1.5466490983963013,
+      "usage_entropy_nats": 2.07009220123291,
+      "usage_entropy_frac": 0.9955039148983984
+    },
+    {
+      "layer": 6,
+      "expert_assignments": [
+        878,
+        1267,
+        1356,
+        901,
+        686,
+        1220,
+        799,
+        1085
+      ],
+      "active_experts": 8,
+      "max_over_min": 1.976676344871521,
+      "usage_entropy_nats": 2.0545849800109863,
+      "usage_entropy_frac": 0.9880465178672776
+    },
+    {
+      "layer": 7,
+      "expert_assignments": [
+        1497,
+        954,
+        709,
+        1422,
+        1210,
+        811,
+        781,
+        808
+      ],
+      "active_experts": 8,
+      "max_over_min": 2.111424446105957,
+      "usage_entropy_nats": 2.040741443634033,
+      "usage_entropy_frac": 0.981389184125772
+    }
+  ],
+  "mean_active_experts": 8.0,
+  "mean_usage_entropy_frac": 0.9888067098457775
+}

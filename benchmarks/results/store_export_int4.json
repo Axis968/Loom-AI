@@ -1,0 +1,49 @@
+{
+  "checkpoint": "runs\\micro_moe\\checkpoints\\latest.pt",
+  "checkpoint_step": 2000,
+  "model": {
+    "total_params": 73441792,
+    "quant_bits": 4,
+    "store_dtype": "float16",
+    "num_experts": 64,
+    "expert_files": 64,
+    "store_bytes": 56510651,
+    "bytes_per_expert_min": 553824,
+    "bytes_per_expert_max": 553824,
+    "bytes_per_expert_avg": 553824.0,
+    "export_seconds": 0.23315730000467738
+  },
+  "device": "cuda",
+  "cache_dtype": "float32",
+  "load_seconds": 1.0012629999982892,
+  "parity": {
+    "batches": 1,
+    "tokens": 64,
+    "max_abs_logit_diff": 0.838862419128418,
+    "mean_abs_logit_diff": 0.07157999277114868,
+    "max_abs_loss_diff": 0.020029067993164062
+  },
+  "cache": {
+    "capacity": 64,
+    "max_bytes": 3686268928,
+    "expert_bytes": 3932160,
+    "dtype": "float32",
+    "loaded": 64,
+    "hits": 934,
+    "misses": 64,
+    "loads": 64,
+    "evictions": 0,
+    "resident_bytes": 251658240
+  },
+  "generation": {
+    "prompt": "Le petit chat",
+    "temperature": 0.0,
+    "max_new_tokens": 16,
+    "generated_tokens": 16,
+    "seconds": 0.6703959000005852,
+    "tokens_per_sec": 23.866494410222426,
+    "text": "Le petit chatinage de\nMontreuil-sur-mer, et le roi, qui",
+    "model": "streaming",
+    "matches_resident_greedy": false
+  }
+}
