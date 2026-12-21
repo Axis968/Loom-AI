@@ -1,6 +1,18 @@
 # Loom AI
 
-Loom AI réunit deux expériences sur le coût des modèles de langage. **Nérial Phase 1** mesure la reproductibilité d’un décodeur dense. **LOOM Micro v0.1** explore l’activation sélective et le chargement à la demande des experts.
+Loom AI explore l’inférence locale et l’efficacité des modèles. Ce dépôt distingue **l’application**, **la recherche sur les modèles** et **le pilote documentaire**.
+
+| Composant | État au 21 décembre 2026 | Entrée |
+| --- | --- | --- |
+| Loom Studio 0.6 | Interface 0.4.1 préservée ; inférence Rust de Dialogue B vérifiée sous Windows dans la distribution de test. | [Source et compilation](loom-studio/) |
+| Nérial Dialogue B / B+ | Prototypes de conversation. Le candidat obtient 8/24 réponses utiles, contre 5/24 pour la version utilisée dans Studio ; il n’a pas remplacé cette dernière. | [Recherche et protocole](research/nerial_dialogue/) |
+| Nérial Phase 1 | Mesures d’architecture et de reproductibilité, distinctes de Dialogue B. Sanity est une initialisation, pas un assistant entraîné. | [Démarrage ci-dessous](#démarrer-avec-nérial) |
+| Loom Micro v0.1 | Prototype PyTorch MoE/streaming déjà documenté et publié. | [Historique Micro](#loom-micro-v01) |
+| Pilote documentaire | Contrat public et démarche de vérification. Pas encore de résultat qualité sur le jeu documentaire avec un vrai moteur. | [Pilote et critères](pilot/) |
+
+Le dépôt public contient les sources autorisées et des preuves agrégées. Les poids privés de Dialogue B, les exécutables de test, les données privées et les 30 questions réservées ne sont pas inclus. La distribution privée de test de Studio n’est pas une release GitHub de ses poids.
+
+[Bilan vérifié et limites](docs/ETAT-DU-PROJET.md) · [Feuille de route](ROADMAP.md) · [Protocole documentaire](docs/PILOTE-DOCUMENTAIRE.md) · [Outils de compression Q8](tools/q8/)
 
 ## Démarrer avec Nérial
 
