@@ -10,6 +10,14 @@ d'entraînement + inférence locale, sans interface graphique et sans dépendanc
 Ollama ou à une API externe au moment de l'entraînement ou de l'inférence.
 Qwen3 8B (Ollama) n'est conservé que comme **référence de benchmark matériel**.
 
+## Projet collaboratif
+
+Ce dépôt est le dépôt collectif [Axis968/Loom-AI](https://github.com/Axis968/Loom-AI).
+On y trouve la [vision initiale](docs/VISION-INITIALE.md),
+[ROADMAP.md](ROADMAP.md) (feuille de route) et [CONTRIBUTING.md](CONTRIBUTING.md)
+(guide de contribution). Le prototype **LOOM Micro v0.1** décrit ci-dessous y a
+été intégré le 2026-12-21 avec ses tests, benchmarks et résultats mesurés.
+
 ## Chiffres clés
 
 | Preset | Type | Paramètres totaux | Paramètres actifs / token | Ratio actif/total |
@@ -124,7 +132,7 @@ Détails, protocole et limites dans [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 ## Tester sans réentraîner (release `v0.1.0`)
 
 Les poids finaux entraînés sont publiés en assets de la release GitHub
-[`v0.1.0`](https://github.com/djekodjeko96-arch/loom-ai/releases/tag/v0.1.0) :
+[`v0.1.0`](https://github.com/Axis968/Loom-AI/releases/tag/v0.1.0) :
 
 | Asset | Taille | Usage |
 |---|---|---|

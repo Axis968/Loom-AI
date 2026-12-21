@@ -1,12 +1,44 @@
+# Secrets and local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Python
 .venv/
+venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
 *.egg-info/
 .wheels/
+
+# Rust
+target/
+
+# Node
+node_modules/
+dist/
+build/
+coverage/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+
+# Local models / datasets / runs
+models/
+datasets/
+*.gguf
+*.safetensors
+*.pt
+*.pth
+*.tmp
 data/raw/
 data/processed/
 runs/
-dist/
-*.pt
-*.tmp
