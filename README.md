@@ -170,3 +170,8 @@ docs/                architecture, décisions, portabilité, benchmarks
 - [docs/PORTABILITY.md](docs/PORTABILITY.md) — plan d'extension Vulkan, Metal, ARM64, WebGPU, WASM.
 - [docs/BENCHMARKS.md](docs/BENCHMARKS.md) — protocole et résultats mesurés.
 - [data/README.md](data/README.md) — corpus et préparation des données.
+
+## Licence
+
+Code publié sous licence **MIT** — voir [LICENSE](LICENSE).
+Copyright (c) 2026 djekodjeko96-arch.
