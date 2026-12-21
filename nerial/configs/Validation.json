@@ -1,0 +1,14 @@
+{
+  "name": "Nerial-Validation",
+  "d": 768,
+  "l": 20,
+  "h": 12,
+  "k": 4,
+  "f": 2048,
+  "vocab": 260,
+  "context": 128,
+  "theta": 10000,
+  "tie": true,
+  "checkpoint": false,
+  "attention": "sdpa"
+}

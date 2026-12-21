@@ -1,0 +1,14 @@
+{
+  "name": "Nerial-Sanity",
+  "d": 384,
+  "l": 10,
+  "h": 6,
+  "k": 2,
+  "f": 960,
+  "vocab": 260,
+  "context": 128,
+  "theta": 10000,
+  "tie": true,
+  "checkpoint": false,
+  "attention": "sdpa"
+}
