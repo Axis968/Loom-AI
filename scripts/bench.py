@@ -12,6 +12,7 @@ import argparse
 import contextlib
 import json
 import platform
+import shutil
 import subprocess
 import sys
 import time
@@ -40,9 +41,17 @@ def sync(device: torch.device) -> None:
 
 
 def git_commit() -> str | None:
+    git = shutil.which("git")
+    if git is None:
+        for candidate in (r"C:\Program Files\Git\cmd\git.exe", "/usr/bin/git"):
+            if Path(candidate).is_file():
+                git = candidate
+                break
+    if git is None:
+        return None
     try:
         result = subprocess.run(
-            ["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, timeout=5
+            [git, "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, timeout=5
         )
         return result.stdout.strip() or None
     except Exception:

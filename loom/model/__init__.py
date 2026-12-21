@@ -5,6 +5,7 @@ from .model import (
     LoomForCausalLM,
     LoomOutput,
     count_parameters,
+    count_parameters_by_kind,
     estimate_active_parameters,
     load_streaming_model,
 )
@@ -18,6 +19,7 @@ __all__ = [
     "StreamingMoE",
     "TopKRouter",
     "count_parameters",
+    "count_parameters_by_kind",
     "estimate_active_parameters",
     "load_streaming_model",
 ]
