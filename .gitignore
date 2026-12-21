@@ -7,5 +7,6 @@ __pycache__/
 data/raw/
 data/processed/
 runs/
+dist/
 *.pt
 *.tmp

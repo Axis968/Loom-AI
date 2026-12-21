@@ -121,6 +121,35 @@ Détails, protocole et limites dans [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
   74–75 tok/s en évaluation, 42 tokens générés en ~0,6 s ; référence seulement,
   LOOM n'appelle jamais Ollama à l'inférence.
 
+## Tester sans réentraîner (release `v0.1.0`)
+
+Les poids finaux entraînés sont publiés en assets de la release GitHub
+[`v0.1.0`](https://github.com/djekodjeko96-arch/loom-ai/releases/tag/v0.1.0) :
+
+| Asset | Taille | Usage |
+|---|---|---|
+| `loom-micro-v0.1-int4-store.zip` | 50,8 Mo | Store d'experts int4 (`store/` + `tokenizer.json`) → inférence streaming via cache LRU |
+| `loom-micro-v0.1-fp32.pt` | 293,9 Mo | Poids fp32 seuls (sans état d'optimiseur), résultats identiques au modèle entraîné |
+| `tokenizer.json` | 259 Ko | Tokenizer BPE seul |
+
+```powershell
+# Après avoir cloné le dépôt et installé les dépendances (section Installation)
+# Option A — store int4 (petit téléchargement, streaming depuis le disque)
+Expand-Archive loom-micro-v0.1-int4-store.zip -DestinationPath loom_v01_int4
+.venv\Scripts\python.exe scripts\generate.py --store loom_v01_int4\store --tokenizer loom_v01_int4\tokenizer.json --prompt "Le petit chat" --max-new-tokens 64
+
+# Option B — poids fp32 (modèle résident)
+.venv\Scripts\python.exe scripts\generate.py --checkpoint loom-micro-v0.1-fp32.pt --tokenizer tokenizer.json --prompt "Le petit chat" --max-new-tokens 64
+```
+
+Options utiles : `--temperature 0` (greedy), `--top-k`, `--top-p`, `--seed`,
+`--device cpu|cuda|auto`, `--cache-entries N` (forcer la taille du cache pour
+observer le streaming), `--report rapport.json`. Le store int4 étant quantifié
+avec pertes, son texte greedy diffère du modèle fp32 d'origine (écart max de
+logits mesuré 0,84) ; les poids fp32 le reproduisent exactement. Vérifié après
+extraction du zip et rechargement des assets : génération française produite
+sur CUDA (12–24 tokens, ~8 tok/s en streaming avec cache 64).
+
 ## Arborescence
 
 ```
@@ -141,7 +170,7 @@ loom/
     trainer.py       boucle d'entraînement, AdamW, warmup+cosinus, éval, checkpoints
   checkpoint.py      sauvegarde atomique / chargement
   generate.py        échantillonnage autoregressif (temperature/top-k/top-p)
-scripts/             préparation données, train, export streaming, benchmarks
+scripts/             préparation données, train, génération, export streaming, benchmarks
 configs/             YAML micro_moe et baselines denses
 tests/               tests unitaires (pytest)
 docs/                architecture, décisions, portabilité, benchmarks

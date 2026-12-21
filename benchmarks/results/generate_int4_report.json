@@ -1,0 +1,36 @@
+{
+  "source": {
+    "kind": "store",
+    "path": "runs\\micro_moe_export_int4\\store",
+    "quant_bits": 4,
+    "store_dtype": "float16",
+    "num_experts": 64,
+    "cache_dtype": "float32"
+  },
+  "device": "cuda",
+  "load_seconds": 0.9239175999973668,
+  "prompt": "Le petit chat",
+  "prompt_tokens": 5,
+  "max_new_tokens": 24,
+  "generated_tokens": 24,
+  "temperature": 0.0,
+  "top_k": 40,
+  "top_p": 0.9,
+  "seed": 1337,
+  "seconds": 2.853495600000315,
+  "tokens_per_sec": 8.410736641751734,
+  "text": "Le petit chatinage de\nMontreuil-sur-mer, et le roi, qui, dans le cabinet de la rue,",
+  "total_params": 10527232,
+  "cache": {
+    "capacity": 64,
+    "max_bytes": 3686268928,
+    "expert_bytes": 3932160,
+    "dtype": "float32",
+    "loaded": 64,
+    "hits": 1382,
+    "misses": 64,
+    "loads": 64,
+    "evictions": 0,
+    "resident_bytes": 251658240
+  }
+}
