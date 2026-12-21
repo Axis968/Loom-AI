@@ -1,0 +1,62 @@
+{
+ "01_retours_en_vigueur.pdf": {
+  "statut": "actif",
+  "pages": 3,
+  "sha256": "7d50be64fa31665c744822d819825a6ebd0c77f4e757d9802786cb443cbd4807"
+ },
+ "02_retours_ARCHIVE_2024.pdf": {
+  "statut": "archive",
+  "pages": 2,
+  "sha256": "d32ed7e8e305733730a12eb954a14d9aa97b62168c53f637db77116e14310455"
+ },
+ "03_horaires_2026.pdf": {
+  "statut": "actif",
+  "pages": 2,
+  "sha256": "97e0d63a5366998c2512a2595c137a55facd1c54012c04587dd6858b045ef802"
+ },
+ "04_horaires_ARCHIVE_2025.pdf": {
+  "statut": "archive",
+  "pages": 1,
+  "sha256": "e6f642b2c257d5593d29356459b692302d07dd9d9f93d9543ed8d986f18b4885"
+ },
+ "05_incidents.pdf": {
+  "statut": "actif",
+  "pages": 3,
+  "sha256": "2109478533f20221d68ccbf6e23cfec79b9c7573163de6b090c0fddc49b35e03"
+ },
+ "06_contacts_par_role.pdf": {
+  "statut": "actif",
+  "pages": 2,
+  "sha256": "508e70f66b50eac49c3980df271f0016e7c58c82a57c0baaa9f1474c27273364"
+ },
+ "07_garantie_reparation.pdf": {
+  "statut": "actif",
+  "pages": 2,
+  "sha256": "aece6441d086bcd2831bbe2d8f2aebc7269076a848ee56a22b02e89d0b5c0c7e"
+ },
+ "08_livraison.pdf": {
+  "statut": "actif",
+  "pages": 2,
+  "sha256": "1a5ec87044b7add230354079c34f3a55c3cd22405aede5b4af8fd3707ec1ad4b"
+ },
+ "09_achats_internes.pdf": {
+  "statut": "actif",
+  "pages": 2,
+  "sha256": "7c745ded21723665d8fc321075dd56acf338ebf930496932038c5803d325f81d"
+ },
+ "10_conges_absences.pdf": {
+  "statut": "actif",
+  "pages": 2,
+  "sha256": "2f0a7c003e961f2b950113b343dcf870e25ad01438547dd69be9e9eb26da8b89"
+ },
+ "11_securite_atelier.pdf": {
+  "statut": "actif",
+  "pages": 2,
+  "sha256": "3c355a55be7fc3a14d11de6424efe163787e45db5900fd8e8e9f7bacd25d69e7"
+ },
+ "12_informatique.pdf": {
+  "statut": "actif",
+  "pages": 2,
+  "sha256": "e5cece9f36ee87e851d0f92c0da19fd1a36574c6c0a2d0eb95c62b49e49ce406"
+ }
+}

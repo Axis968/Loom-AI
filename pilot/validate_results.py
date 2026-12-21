@@ -10,16 +10,16 @@ import sys
 import unicodedata
 
 ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,63}\Z")
-STATUSES = {"reponse", "absent", "ambigu", "erreur"}
+STATUSES = {"repondu", "absent", "clarification", "erreur"}
 MAX_BYTES = 2 * 1024 * 1024
 MAX_RECORDS = 2_000
 
 def validate(record):
     if not isinstance(record, dict):
         raise ValueError("objet JSON attendu")
-    required = {"id", "reponse", "sources", "statut"}
+    required = {"id", "reponse", "sources", "statut", "duree_ms"}
     keys = set(record)
-    if not required <= keys <= required | {"duree_ms"}:
+    if not required <= keys <= required | {"detail"}:
         raise ValueError("champs inconnus ou requis manquants")
     if type(record["id"]) is not str or not ID.fullmatch(record["id"]):
         raise ValueError("identifiant invalide")
@@ -27,11 +27,13 @@ def validate(record):
     if type(status) is not str or status not in STATUSES:
         raise ValueError("statut inconnu")
     answer = record["reponse"]
-    if type(answer) is not str or not answer.strip() or len(answer) > 16000:
+    if type(answer) is not str or (status != "erreur" and not answer.strip()) or len(answer) > 16000:
         raise ValueError("texte de réponse absent ou trop long")
     sources = record["sources"]
-    if type(sources) is not list or len(sources) > 20 or bool(sources) != (status == "reponse"):
+    if type(sources) is not list or len(sources) > 20 or (status == "repondu" and not sources) or (status in {"absent", "erreur"} and sources):
         raise ValueError("sources incompatibles avec le statut")
+    if "detail" in record and (status != "erreur" or type(record["detail"]) is not str or len(record["detail"]) > 512):
+        raise ValueError("détail non autorisé")
     seen = set()
     for source in sources:
         if type(source) is not dict or set(source) != {"fichier", "page"}:

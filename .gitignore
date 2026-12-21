@@ -73,3 +73,7 @@ loom-studio/model/*
 !loom-studio/model/README.md
 pilot/jeu-prive/
 pilot/outputs/
+
+# Les deux seules données JSONL publiques de la démo documentaire
+!demo-documents/exemples/questions_publiques.jsonl
+!demo-documents/exemples/sorties_factices.jsonl

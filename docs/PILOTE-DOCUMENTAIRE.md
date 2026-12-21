@@ -4,7 +4,7 @@
 
 Sur un poste local, permettre à une personne de poser une question en français sur un dossier de PDF autorisés. La réponse doit citer le document et la page qui contiennent l’information. Quand la réponse ne se trouve pas dans le dossier, le système le signale sans inventer ni compléter avec des connaissances externes.
 
-**Statut :** préparation. Le corpus signalé (12 PDF, 25 pages, 9 tests) n’est pas encore vérifié et aucun score d’inférence n’y a été mesuré. Ce protocole ne constitue ni une annonce de produit disponible ni une promesse commerciale.
+**Statut :** préparation. Le [lot documentaire public](../demo-documents/) contient 12 PDF fictifs (25 pages), six exemples publics et un banc vérifié sur des sorties factices. Aucun score d’inférence n’y a été mesuré. Ce protocole ne constitue ni une annonce de produit disponible ni une promesse commerciale.
 
 ## Prototype minimal
 

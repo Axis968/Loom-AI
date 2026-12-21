@@ -3,13 +3,14 @@
     "id": "demo-01",
     "reponse": "Le stock est contrôlé le lundi.",
     "sources": [{"fichier": "guide-fictif.pdf", "page": 2}],
-    "statut": "reponse",
+    "statut": "repondu",
     "duree_ms": 125
   },
   {
     "id": "demo-02",
     "reponse": "Je ne trouve pas cette information dans les documents.",
     "sources": [],
-    "statut": "absent"
+    "statut": "absent",
+    "duree_ms": 42
   }
 ]

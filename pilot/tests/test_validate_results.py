@@ -8,7 +8,7 @@ BASE = Path(__file__).resolve().parents[1]
 
 def good(**kw):
     return {"id": "case-01", "reponse": "Réponse.", "sources": [{"fichier": "guide.pdf", "page": 1}],
-            "statut": "reponse"} | kw
+            "statut": "repondu", "duree_ms": 10} | kw
 
 class ContractTests(unittest.TestCase):
     def test_examples(self):

@@ -1,0 +1,6 @@
+{"id": "pub-01", "reponse": "Le numéro reste valable 10 jours.", "statut": "repondu", "duree_ms": 0, "sources": [{"fichier": "01_retours_en_vigueur.pdf", "page": 1}]}
+{"id": "pub-02", "reponse": "C'est le poste 250.", "statut": "repondu", "duree_ms": 0, "sources": [{"fichier": "06_contacts_par_role.pdf", "page": 2}]}
+{"id": "pub-03", "reponse": "En 5 jours ouvrés.", "statut": "repondu", "duree_ms": 0, "sources": [{"fichier": "05_incidents.pdf", "page": 2}]}
+{"id": "pub-04", "reponse": "Chaque nuit à 2 h.", "statut": "repondu", "duree_ms": 0, "sources": [{"fichier": "12_informatique.pdf", "page": 2}]}
+{"id": "pub-05", "reponse": "Je ne trouve pas dans les documents.", "statut": "absent", "duree_ms": 0, "sources": []}
+{"id": "pub-06", "reponse": "Je ne trouve pas dans les documents.", "statut": "absent", "duree_ms": 0, "sources": []}

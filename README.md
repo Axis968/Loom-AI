@@ -8,7 +8,7 @@ Loom AI explore l’inférence locale et l’efficacité des modèles. Ce dépô
 | Nérial Dialogue B / B+ | Prototypes de conversation. Le candidat obtient 8/24 réponses utiles, contre 5/24 pour la version utilisée dans Studio ; il n’a pas remplacé cette dernière. | [Recherche et protocole](research/nerial_dialogue/) |
 | Nérial Phase 1 | Mesures d’architecture et de reproductibilité, distinctes de Dialogue B. Sanity est une initialisation, pas un assistant entraîné. | [Démarrage ci-dessous](#démarrer-avec-nérial) |
 | Loom Micro v0.1 | Prototype PyTorch MoE/streaming déjà documenté et publié. | [Historique Micro](#loom-micro-v01) |
-| Pilote documentaire | Contrat public et démarche de vérification. Pas encore de résultat qualité sur le jeu documentaire avec un vrai moteur. | [Pilote et critères](pilot/) |
+| Pilote documentaire | Contrat public et démarche de vérification. Pas encore de résultat qualité sur le jeu documentaire avec un vrai moteur. | [Démo et banc](demo-documents/) · [Critères](pilot/) |
 
 Le dépôt public contient les sources autorisées et des preuves agrégées. Les poids privés de Dialogue B, les exécutables de test, les données privées et les 30 questions réservées ne sont pas inclus. La distribution privée de test de Studio n’est pas une release GitHub de ses poids.
 
