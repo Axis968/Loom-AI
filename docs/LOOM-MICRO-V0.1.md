@@ -67,8 +67,8 @@ python -m venv .venv
 Sur une machine sans GPU NVIDIA, utiliser le même environnement virtuel et le canal CPU au lieu du canal CUDA :
 
 ```powershell
-.venv\\Scripts\\python.exe -m pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cpu
-.venv\\Scripts\\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe -m pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cpu
+.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
 ## Démarrage rapide
