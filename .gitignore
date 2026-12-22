@@ -62,3 +62,18 @@ private/
 hidden_tests/
 *.pfx
 *.p12
+
+# Studio, codecs et évaluation documentaire
+*.q8
+*.q4
+*.lq8
+*.exe
+*.dll
+loom-studio/model/*
+!loom-studio/model/README.md
+pilot/jeu-prive/
+pilot/outputs/
+
+# Les deux seules données JSONL publiques de la démo documentaire
+!demo-documents/exemples/questions_publiques.jsonl
+!demo-documents/exemples/sorties_factices.jsonl

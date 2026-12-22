@@ -1,0 +1,5 @@
+# Preserve upstream notice text byte for byte, including its original whitespace.
+loom-studio/THIRD-PARTY.txt -whitespace -text
+
+# Preserve official page bytes and corpus hashes.
+demo-documents/corpus/*.pdf binary -whitespace

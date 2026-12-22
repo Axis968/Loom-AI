@@ -1,0 +1,15 @@
+[package]
+name = "loom-studio"
+version = "0.6.0"
+edition = "2021"
+
+[features]
+default = []
+embedded-model = []
+native-parity-fixtures = ["embedded-model"]
+
+[dependencies]
+iced = { version = "0.13", features = ["image", "svg", "tokio"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+dirs = "6"
