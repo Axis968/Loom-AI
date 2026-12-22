@@ -2,6 +2,8 @@
 
 Loom AI explore l’inférence locale et l’efficacité des modèles. Ce dépôt distingue **l’application**, **la recherche sur les modèles** et **le pilote documentaire**.
 
+**22 décembre 2026 · Nérial 29,8 M** : sur le test indépendant où un fait change entre deux questions, aucune des 64 réponses du candidat `r3` n’a été acceptée. Il reste expérimental et ne remplace pas le modèle de Loom Studio. [Lire les résultats et les limites](docs/ETAT-DU-PROJET.md#candidat-nérial).
+
 | Composant | État au 21 décembre 2026 | Entrée |
 | --- | --- | --- |
 | Loom Studio 0.6 | Interface 0.4.1 préservée ; inférence Rust de Dialogue B vérifiée sous Windows dans la distribution de test. | [Source et compilation](loom-studio/) |

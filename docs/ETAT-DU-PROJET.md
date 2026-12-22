@@ -1,6 +1,24 @@
 # Loom AI — État du projet
 
-Dernier bilan : 21 décembre 2026. **Loom Studio 0.6 est un prototype de bureau vérifié. Nérial reste un modèle de recherche. Le pilote documentaire n’est pas encore validé.**
+
+## Candidat Nérial
+
+**22 décembre 2026.** Nérial compte désormais **29 794 176 paramètres** dans sa version expérimentale, contre 15 785 856 pour la référence BPE précédente. Il s’agit d’un modèle distinct de Dialogue B, le prototype intégré à Loom Studio. Il ne le remplace pas.
+
+| Contrôle | Résultat observé | Ce qu’on peut en conclure |
+| --- | --- | --- |
+| Transfert depuis la référence BPE | Même token classé premier à 775 positions sur 775 ; les nouveaux canaux reçoivent un gradient. | Le transfert conserve les premiers choix sur cet échantillon. Ce n’est pas un test de compréhension. |
+| Mémoire d’un chiffre | 17 réponses correctes sur 64 après 278 mises à jour, contre 32/64 pour une règle simple. | Sur ce diagnostic, le modèle reste moins fiable que la règle. |
+| Dialogue contrastif indépendant | Pour chacune des deux versions (initialisation transférée et `r3`) : 0/32 paires réussies et 0/64 réponses acceptées. | Changer un fait du contexte n’a pas donné les réponses attendues. |
+| Dialogue après ajustement supervisé | 0/8 en rappel et 0/15 réponses contrôlées exactement correctes ; des sorties reprennent des éléments hors sujet. | L’essai n’établit pas de progrès en conversation libre. |
+
+**Prédiction du texte.** Sur les ensembles de validation de `r3`, la mesure est de **1,94380 bit par octet** sur 29 textes DILA et de **2,56477 bits par octet** sur 28 extraits historiques. Plus le chiffre est bas, mieux le modèle prédit le texte du lot. Ce n’est pas un pourcentage de bonnes réponses en conversation. L’essai suivant, `r4`, a effectué 224 mises à jour avant interruption ; sa validation est incomplète et aucun nouveau score n’est confirmé.
+
+**Diffusion.** Le seuil visé de 80 % de réussite en évaluation indépendante n’est pas atteint. Les poids expérimentaux existent mais restent privés. Les droits de redistribution des poids et du tokenizer de ce candidat ne sont pas établis ; la licence MIT du code ne leur confère pas cette licence. Ce bilan n’est ni une version téléchargeable du modèle ni une mise à jour de Studio.
+
+## Bilan des autres composants au 21 décembre 2026
+
+**Loom Studio 0.6 est un prototype de bureau vérifié. Nérial reste un modèle de recherche. Le pilote documentaire n’est pas encore validé.**
 
 ## Ce que chaque composant démontre
 
