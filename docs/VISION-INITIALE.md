@@ -1,10 +1,10 @@
-# Loom AI
+# Loom AI: initial design note
 
 **Adaptive intelligence. Only what you need, when you need it.**
 
 Loom AI is an early-stage collaborative project exploring modular, resource-aware artificial intelligence. Our goal is to make local AI practical on more devices by loading only the models and tools needed for a request.
 
-> **Status: early planning.** There is no completed inference engine, published benchmark or verified multi-device support yet.
+> **Historical planning note.** This document records the starting assumptions, before the first prototype was released. The milestones below are not current status. See the [project status](ETAT-DU-PROJET.md) for what has actually been tested.
 
 ## Goals
 
@@ -44,7 +44,7 @@ This is a **design target**, not a claim of implemented functionality. Using sep
 | 5 | Reproducible benchmarks | Planned |
 | 6 | Usable app/API and broader compatibility tests | Planned |
 
-Read the full [roadmap](ROADMAP.md).
+Read the full [roadmap](../ROADMAP.md).
 
 ## Reference hardware for initial tests
 
@@ -53,13 +53,13 @@ Read the full [roadmap](ROADMAP.md).
 - 16 GB DDR4 RAM
 - Windows
 
-Compatibility and performance on this machine remain to be tested.
+This was a proposed reference configuration, not a benchmark. See the [published Micro measurements](BENCHMARKS.md) for the machines actually tested.
 
 ## Getting started
 
-The implementation language and inference backend are not finalized. **There are no runnable installation steps yet.** Contributors can start with the [contribution guide](CONTRIBUTING.md) and the [roadmap](ROADMAP.md).
+The language and backend were open questions when this plan was written. Today, start with the [repository guide](../README.md), [contribution guide](../CONTRIBUTING.md) and [current roadmap](../ROADMAP.md).
 
-The first proposed coding task is a hardware-detection module that reports CPU, RAM, GPU and VRAM, using `unknown` when a measurement is unavailable.
+The first proposed coding task was a hardware-detection module that reports CPU, RAM, GPU and VRAM, using `unknown` when a measurement is unavailable.
 
 ## Contributing
 
@@ -67,6 +67,6 @@ Create feature branches and submit pull requests. Avoid direct commits to `main`
 
 ## License
 
-A license has not yet been chosen. While this repository is public, that does **not** by itself grant rights to reuse or redistribute its contents. An appropriate open-source license should be added before describing the code as licensed open source.
+The repository code is now published under the [MIT License](../LICENSE). The code license does not grant redistribution rights for private checkpoints, tokenizers, third-party data or dependencies.
 
 Maintained in [Axis968/Loom-AI](https://github.com/Axis968/Loom-AI).

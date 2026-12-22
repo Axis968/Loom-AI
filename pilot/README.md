@@ -1,12 +1,12 @@
 # Pilote documentaire Loom AI
 
-**État : pas prêt pour un client.** L’objectif est de répondre en français à partir de documents locaux, avec le nom du fichier et le numéro de page, ou d’indiquer que l’information manque. La qualité de Nérial et de Qwen n’a pas été mesurée sur le banc documentaire à ce stade.
+**État : pas prêt pour un client.** L’objectif est de répondre en français à partir de documents locaux, avec le nom du fichier et le numéro de page, ou d’indiquer que l’information manque. Le résultat privé rapporté pour le pilote Qwen est de 13/30, avec une citation fausse ; aucune reproduction publique de ce score n’est fournie. Cela ne mesure pas Nérial. [Bilan et limites](../docs/ETAT-DU-PROJET.md).
 
 ## Répartition et vérification
 
-1. **Moteur local** : tester Qwen2.5‑1.5B‑Instruct GGUF comme candidat, l’afficher sous son nom, noter l’empreinte des poids, le profil matériel et les paramètres d’exécution. Aucun benchmark de cette intégration n’est affirmé ici.
+1. **Moteur local** : tester Qwen2.5‑1.5B‑Instruct GGUF comme candidat, l’afficher sous son nom, noter l’empreinte des poids, le profil matériel et les paramètres d’exécution. Distinguer ce que le système de recherche, le modèle et le vérificateur ont chacun produit ; consigner un appel au modèle uniquement s’il a eu lieu.
 2. **Intégration Studio** : associer chaque extrait à son fichier et à sa page, et conserver ces références jusqu’à la réponse. Les prompts, documents et journaux réels n’ont pas à sortir de la machine.
-3. **Évaluation indépendante** : l’équipe chargée du test garde les 30 questions finales et leurs corrigés hors de GitHub et de l’entraînement. Tester d’abord les 6 exemples publics avec de vraies réponses, puis une seule fois les 30 cas réservés, après relecture des corrigés.
+3. **Évaluation indépendante** : l’équipe chargée du test garde les 30 questions finales et leurs corrigés hors de GitHub et de l’entraînement. Avant de qualifier une version corrigée, tester les 6 exemples publics avec de vraies sorties puis évaluer une seule fois un nouveau jeu réservé de 30 cas, figé à l’avance.
 
 Le rapport préparatoire signale **12 PDF, 25 pages, 9 tests de banc**, et 6/6 puis 30/30 avec des réponses de référence recopiées. Ce sont des contrôles du banc, pas des résultats d’un modèle. Le [corpus fictif et le banc public](../demo-documents/) sont inclus. Les 6 exemples publics ont été revérifiés avec des sorties factices ; le test réservé n’est pas distribué.
 

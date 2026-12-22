@@ -4,7 +4,7 @@
 
 Sur un poste local, permettre à une personne de poser une question en français sur un dossier de PDF autorisés. La réponse doit citer le document et la page qui contiennent l’information. Quand la réponse ne se trouve pas dans le dossier, le système le signale sans inventer ni compléter avec des connaissances externes.
 
-**Statut :** préparation. Le [lot documentaire public](../demo-documents/) contient 12 PDF fictifs (25 pages), six exemples publics et un banc vérifié sur des sorties factices. Aucun score d’inférence n’y a été mesuré. Ce protocole ne constitue ni une annonce de produit disponible ni une promesse commerciale.
+**Statut : pas validé.** Le [lot public](../demo-documents/) contient 12 PDF fictifs (25 pages), six exemples et un banc vérifié avec des sorties factices. Un essai privé distinct du pilote Qwen a donné, selon le relevé de l’équipe, **13/30 et une citation fausse**. Le résultat n’a pas été reproduit publiquement ; il ne s’agit pas d’un score de Nérial. [Bilan et limites](ETAT-DU-PROJET.md).
 
 ## Prototype minimal
 
