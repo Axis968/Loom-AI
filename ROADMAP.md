@@ -1,10 +1,20 @@
 # Loom AI — Development roadmap
 
+## Jalon actuel : pilote documentaire local
+
+- [x] Studio 0.6 : exécutable de test Windows, vrai Nérial Dialogue B local et interface 0.4.1.
+- [x] Poursuite expérimentale et compression mesurées ; le candidat général n’a pas franchi le seuil de remplacement.
+- [x] Contrat des résultats et format de démo synthétique, sans accès au test indépendant.
+- [ ] Intégrer et mesurer un moteur de comparaison local ; faire fonctionner les six exemples publics.
+- [ ] Vérifier les citations et les cas sans réponse sur le test indépendant.
+- [ ] N’envisager un pilote qu’après validation des seuils du [protocole documentaire](pilot/).
+
 ## Nérial
 
 - [x] CPU Sanity, tests de reprise, trois configurations et manifeste SHA-256.
 - [x] Coordination hors ligne des tâches et contrôle des rapports.
-- [ ] Intégrer la PR, vérifier les deux jobs Actions et publier l’initialisation vérifiée.
+- [x] Intégrer Phase 1 et vérifier la CI CPU sur la branche principale.
+- [ ] Publier séparément l’initialisation vérifiée si elle est approuvée.
 - [ ] Comparer les trois postes sur le même commit, documenter VRAM et erreurs CUDA/XPU.
 - [ ] Valider provenance, déduplication, séparation train/dev, tokenizer et budgets.
 - [ ] Mesurer Validation sur un essai borné avant toute décision concernant Base.
