@@ -2,6 +2,8 @@
 
 Loom AI réunit deux expériences sur le coût des modèles de langage. **Nérial Phase 1** mesure la reproductibilité d’un décodeur dense. **LOOM Micro v0.1** explore l’activation sélective et le chargement à la demande des experts.
 
+**22 décembre 2026 · Nérial 29,8 M** : sur le test indépendant où un fait change entre deux questions, aucune des 64 réponses du candidat `r3` n’a été acceptée. Il reste expérimental et ne remplace pas le modèle de Loom Studio. [Lire les résultats et les limites](https://github.com/Axis968/Loom-AI/blob/bde454340dadc2012d5f3eec6f82225c2bf1d729/docs/ETAT-DU-PROJET.md#candidat-n%C3%A9rial). Les poids et le tokenizer du candidat ne sont pas distribués.
+
 ## Démarrer avec Nérial
 
 1. Suivre [l’installation Windows](nerial/docs/WINDOWS.md) depuis un clone propre.
