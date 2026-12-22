@@ -1,9 +1,24 @@
-# Loom AI — État du projet
+# Loom AI : état du projet
 
+**Mise à jour : 23 décembre 2026 (heure de Paris).** Les tests de conversation, les mesures du moteur et les essais documentaires répondent à trois questions différentes. Les chiffres ci-dessous ne forment pas un score global.
 
 ## Candidat Nérial
 
 **22 décembre 2026.** Nérial compte désormais **29 794 176 paramètres** dans sa version expérimentale, contre 15 785 856 pour la référence BPE précédente. Il s’agit d’un modèle distinct de Dialogue B, le prototype intégré à Loom Studio. Il ne le remplace pas.
+
+### Conversation : un même panel, trois candidats
+
+Le 22 décembre, l’équipe a évalué trois checkpoints figés sur **les mêmes 40 situations**. Une seule génération gloutonne par cas, en FP32 sur CPU, avec un plafond de 96 tokens ; pour les cas de mémoire, le second tour incluait la véritable première réponse du modèle.
+
+| Candidat (29 794 176 paramètres) | Français pertinent | Consigne simple | Mémoire sur deux tours | Logique | Total |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| RAW r3 | 0/10 | 0/10 | 0/10 | 0/10 | **0/40** |
+| RAW r4 | 0/10 | 0/10 | 0/10 | 0/10 | **0/40** |
+| Dialogue r3 (après ajustement supervisé) | 0/10 | 0/10 | 0/10 | 0/10 | **0/40** |
+
+Pour chaque candidat, 30 cas admettaient une vérification automatique. Des évaluateurs IA, et non des lecteurs humains, ont aussi examiné les réponses de RAW r3 et Dialogue r3 ; pour RAW r4, la relecture à l’aveugle a porté sur les 10 cas de français. Ces résultats internes ne démontrent pas de conversation fiable. Les questions, corrigés, sorties et poids ne sont pas publiés. Ce panel de 40 cas est **distinct** des 32 paires du contrôle contrastif ci-dessous.
+
+### Contrôles antérieurs
 
 | Contrôle | Résultat observé | Ce qu’on peut en conclure |
 | --- | --- | --- |
@@ -12,11 +27,28 @@
 | Dialogue contrastif indépendant | Pour chacune des deux versions (initialisation transférée et `r3`) : 0/32 paires réussies et 0/64 réponses acceptées. | Changer un fait du contexte n’a pas donné les réponses attendues. |
 | Dialogue après ajustement supervisé | 0/8 en rappel et 0/15 réponses contrôlées exactement correctes ; des sorties reprennent des éléments hors sujet. | L’essai n’établit pas de progrès en conversation libre. |
 
-**Prédiction du texte.** Sur les ensembles de validation de `r3`, la mesure est de **1,94380 bit par octet** sur 29 textes DILA et de **2,56477 bits par octet** sur 28 extraits historiques. Plus le chiffre est bas, mieux le modèle prédit le texte du lot. Ce n’est pas un pourcentage de bonnes réponses en conversation. L’essai suivant, `r4`, a effectué 224 mises à jour avant interruption ; sa validation est incomplète et aucun nouveau score n’est confirmé.
+**Prédiction du texte.** Sur les ensembles de validation de `r3`, la mesure est de **1,94380 bit par octet** sur 29 textes DILA et de **2,56477 bits par octet** sur 28 extraits historiques. Plus le chiffre est bas, mieux le modèle prédit le texte du lot. Ce n’est pas un pourcentage de bonnes réponses en conversation. L’essai suivant, `r4`, a effectué 224 mises à jour avant interruption ; sa validation de prédiction du texte est incomplète. Le score de conversation RAW r4 ci-dessus provient d’un autre essai.
 
 **Diffusion.** Le seuil visé de 80 % de réussite en évaluation indépendante n’est pas atteint. Les poids expérimentaux existent mais restent privés. Les droits de redistribution des poids et du tokenizer de ce candidat ne sont pas établis ; la licence MIT du code ne leur confère pas cette licence. Ce bilan n’est ni une version téléchargeable du modèle ni une mise à jour de Studio.
 
-## Bilan des autres composants au 21 décembre 2026
+## Inférence CPU : trois moteurs, mêmes poids
+
+Le 23 décembre (heure de Paris), l’équipe a mesuré la mémoire et le débit du candidat **Dialogue r3** sur un CPU Linux cloud limité à trois threads. V1, V2 et Lite exécutent les mêmes poids FP32, sans réentraînement ni quantification. Il s’agit du processus entier, pas de la taille des seuls poids ni de celle d’une application Studio.
+
+| Mesure | V1 | V2 | Lite |
+| --- | ---: | ---: | ---: |
+| Pic mémoire médian du processus, génération courte de 16 tokens | 438,95 Mio | 389,44 Mio | **169,21 Mio** |
+| Pic mémoire médian du processus, contexte de 512 tokens | 438,95 Mio | 446,12 Mio | **211,24 Mio** |
+| Débit médian de décodage à chaud | — | 100,76 tokens/s | **185,17 tokens/s** |
+| Durée médiane de bout en bout, génération courte | — | 159,18 ms | **90,35 ms** |
+
+**Protocole.** Six ordres de passage, chacun avec les trois moteurs, soit 18 processus neufs (six par moteur). Après l’échauffement, cinq exécutions par processus. En génération courte, Lite utilise environ **56,6 % de mémoire de moins que V2** et **61,5 % de moins que V1** ; le décodage à chaud est environ **1,84 fois** celui de V2. Sur le stress à 512 tokens, le plus haut pic Lite observé est de **214,254 Mio** : ce n’est pas une limite garantie. Un tiret indique une valeur non présentée ici.
+
+**Parité, contrôlée séparément.** Sur neuf préfixes de 6 à 512 tokens, les 121 décisions gloutonnes contrôlées et les motifs d’arrêt concordent. Les logits ne sont pas identiques bit à bit : écart absolu maximal observé de 1,097 × 10⁻⁵. Cette comparaison ne garantit pas la même sortie sur toute entrée et ne change pas le score conversationnel.
+
+**Plateforme et accès.** Une génération avec le moteur natif antérieur a été vérifiée sur un CPU Windows. **Le paquet Lite n’a pas été exécuté sous Windows.** Les mesures Linux ne valent pas pour un autre système ou pour Studio. Aucun poids du candidat, paquet Lite ni jeu de vérification réservé n’accompagne ce bilan.
+
+## Bilan historique des autres composants (21 décembre 2026)
 
 **Loom Studio 0.6 est un prototype de bureau vérifié. Nérial reste un modèle de recherche. Le pilote documentaire n’est pas encore validé.**
 
@@ -29,7 +61,7 @@
 | Loom Studio 0.6.0 | Application Windows x64, interface visuelle 0.4.1 conservée ; Nérial Dialogue B intégré à l’exécutable et exécuté en Rust sur CPU. Génération réelle vérifiée sur Windows. | Un assistant généraliste, la prise en charge d’autres modèles, ni un moteur prêt pour un usage professionnel. |
 | Nérial B+ | Poursuite expérimentale de l’entraînement de Dialogue B, évaluée séparément. 8/24 réponses utiles sur le test fermé, contre 5/24 pour Dialogue B. | Une mise à jour du modèle de Studio, ou une capacité démontrée sur des sujets variés. |
 | Nérial Memory Lab | Prototype distinct de rappel d’une information fournie dans le contexte : 132/228 références exactes sur un jeu de développement ciblé. | Une mémoire persistante, un résultat sur un test indépendant, ou la compréhension de documents. |
-| Pilote documentaire | Périmètre et critères d’acceptation écrits. Préparation annoncée, pas de résultat d’inférence. | Une intégration Qwen, un système de réponses avec citations ou un pilote client fonctionnel. |
+| Pilote documentaire | Périmètre, critères et banc public. Lors du rapport initial, seuls les contrôles du banc avaient été effectués ; voir le [protocole mis à jour](PILOTE-DOCUMENTAIRE.md). | Un score de Nérial ou un pilote client validé. |
 
 Les prototypes Loom Micro, Nérial Sanity et Dialogue B sont **distincts**. Le modèle conversationnel vérifié dans Studio a 164 077 paramètres et n’utilise pas le fichier d’initialisation de Sanity.
 
@@ -73,6 +105,8 @@ La compression Q8 par ligne garde certains tenseurs en FP32 et redéploie les po
 
 ## Usage documentaire : état et prochaines étapes
 
-Le premier usage visé est simple : **poser une question sur un dossier de PDF autorisés, obtenir une réponse vérifiable avec le document et la page, et être averti si l’information manque**. Nérial reste sur sa piste de recherche. L’évaluation d’un autre moteur local, comme Qwen, est une piste pour ce produit et non une intégration déjà livrée.
+Sur le [lot public](../demo-documents/README.md), **12 PDF fictifs, 25 pages et 6 exemples publics** permettent de tester le banc. Le [rapport préparatoire](../demo-documents/RAPPORT.md) a utilisé des réponses factices, pas un modèle.
 
-Le [lot public](../demo-documents/) contient **12 PDF fictifs, 25 pages et 6 exemples publics**. Le banc et les références publiques ont été revérifiés sur des sorties factices, sans exécuter de modèle. Le test réservé n’est pas distribué. Les chiffres du banc documentaire ne mesurent donc pas la qualité de Nérial ni celle de Qwen. Les critères de passage sont détaillés dans le [protocole du pilote](PILOTE-DOCUMENTAIRE.md).
+Un essai distinct du **pilote Qwen** a été rapporté par l’équipe : **13/30**, avec 14 réponses sourcées, une citation fausse et 15 abstentions signalées. Ce sont des totaux communiqués, sans journaux privés ni reproduction publique ; on ne connaît pas la ventilation complète des réponses correctes et des abstentions justifiées. **Le pilote ne passe pas le seuil** : une seule fausse citation suffit à le bloquer. Ce n’est pas un score de Nérial.
+
+**Prochaine vérification :** figer une version corrigée, refaire les six exemples publics puis utiliser un nouveau jeu réservé. Il faut au moins 17/20 réponses exactes avec une page justificative, 10/10 abstentions ou clarifications correctes et zéro fausse citation. [Protocole du pilote](PILOTE-DOCUMENTAIRE.md).

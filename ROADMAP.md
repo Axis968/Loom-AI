@@ -1,88 +1,20 @@
-# Loom AI — Development roadmap
+# Feuille de route de Loom AI
 
-## Jalon actuel : pilote documentaire local
+**23 décembre 2026.** Les étapes ci-dessous ont un critère de passage plutôt qu’une date de livraison. [Résultats et protocoles](docs/ETAT-DU-PROJET.md).
 
-- [x] Studio 0.6 : exécutable de test Windows, vrai Nérial Dialogue B local et interface 0.4.1.
-- [x] Poursuite expérimentale et compression mesurées ; le candidat général n’a pas franchi le seuil de remplacement.
-- [x] Contrat des résultats et format de démo synthétique, sans accès au test indépendant.
-- [ ] Intégrer et mesurer un moteur de comparaison local ; faire fonctionner les six exemples publics.
-- [ ] Vérifier les citations et les cas sans réponse sur le test indépendant.
-- [ ] N’envisager un pilote qu’après validation des seuils du [protocole documentaire](pilot/).
+| Chantier | Point de départ vérifié ou rapporté | Prochaine vérification |
+| --- | --- | --- |
+| **Nérial : conversation** | RAW r3, RAW r4 et Dialogue r3 : chacun 0/40 sur le même panel. Aucun remplaçant pour le modèle de test de Studio. | Séparer entraînement, développement et évaluation ; figer un nouveau candidat, puis mesurer les réponses et le rappel sur des situations non utilisées pour le choisir. |
+| **Nérial : exécution locale** | Gain de mémoire mesuré en FP32 sur CPU Linux ; le paquet Lite n’a pas été exécuté sous Windows. | Sur un poste Windows, comparer le moteur précédent et Lite à poids et décodage identiques. Mesurer le pic de tout le processus et vérifier les décisions de génération. |
+| **Loom Studio** | Le clone public compile l’interface 0.6 sans les poids. La distribution privée de test utilisait Dialogue B, pas le candidat de 29,8 M. | Ne changer de modèle qu’après vérification sur poste, progrès conversationnel démontré et examen des droits de distribution. |
+| **Pilote PDF (Qwen)** | Banc et six exemples publics ; résultat privé rapporté 13/30, dont une fausse citation. | Améliorer la recherche et la vérification des pages. Une version figée doit passer le [seuil documentaire](docs/PILOTE-DOCUMENTAIRE.md) sur un jeu indépendant. |
 
-## Nérial
+## Outils disponibles pour les expériences
 
-- [x] CPU Sanity, tests de reprise, trois configurations et manifeste SHA-256.
-- [x] Coordination hors ligne des tâches et contrôle des rapports.
-- [x] Intégrer Phase 1 et vérifier la CI CPU sur la branche principale.
-- [ ] Publier séparément l’initialisation vérifiée si elle est approuvée.
-- [ ] Comparer les trois postes sur le même commit, documenter VRAM et erreurs CUDA/XPU.
-- [ ] Valider provenance, déduplication, séparation train/dev, tokenizer et budgets.
-- [ ] Mesurer Validation sur un essai borné avant toute décision concernant Base.
-- [ ] Évaluer les coûts de communication avant un entraînement multi-machine. Mesurer le bénéfice du MoE face au dense.
+- **Nérial Phase 1** : trois configurations, tests de sauvegarde/reprise et comparaison hors ligne de tâches. La [CI CPU](.github/workflows/ci.yml) teste Nérial et Micro. Le [manifeste](nerial/checkpoints.json) décrit une initialisation Sanity au pas zéro, pas une release publiée.
+- **Loom Micro** : la [release v0.1.0](https://github.com/Axis968/Loom-AI/releases/tag/v0.1.0) donne accès au prototype historique. Les [mesures GPU](docs/BENCHMARKS.md) comparent son MoE à des références denses ; explorer d’autres accélérateurs reste un travail distinct.
+- **Avant un entraînement plus grand** : vérifier les droits et la provenance des données, séparer les documents de développement et de test, fixer le budget et comparer une référence dense avant d’adopter un mécanisme plus coûteux.
 
-## Historique Micro et feuille de route initiale
+## Ambition initiale
 
-> **Statut au 2026-12-21** : le prototype LOOM Micro v0.1 (MoE Transformer
-> PyTorch, stockage d'experts indépendant, quantification, entraînement et
-> génération locaux, benchmarks mesurés) a été intégré au dépôt — voir
-> [README.md](README.md) et [docs/BENCHMARKS.md](docs/BENCHMARKS.md). La
-> feuille de route ci-dessous reste le cadre de départ ; toutes les cases ne
-> sont pas cochées pour autant.
-
-This roadmap describes **proposed work**, not completed features.
-
-## Phase 0 — Foundation
-- [x] Create project repository
-- [x] Write initial README, roadmap and contribution guidelines
-- [ ] Agree on language, runtime, initial operating system and license
-- [ ] Add basic CI when executable code is introduced
-
-**Exit criterion:** collaborators agree on project layout and technical decisions.
-
-## Phase 1 — Hardware discovery (first contributor task)
-- [ ] Detect CPU model, logical cores, OS and available RAM
-- [ ] Detect GPU and VRAM if available through a supported API
-- [ ] Return a stable structured response (e.g. JSON)
-- [ ] Handle missing permissions and unsupported sensors
-- [ ] Document exact test machine and results
-- [ ] Add automated tests where practical
-
-**Exit criterion:** hardware reporting works on a reference computer, and missing values are explicitly marked unknown.
-
-## Phase 2 — Minimal inference
-- [ ] Compare existing inference backends (e.g. llama.cpp)
-- [ ] Run one small model locally
-- [ ] Expose a minimal request/response interface
-- [ ] Record model identity, quantization and memory use
-
-**Exit criterion:** a reproducible local inference demo with measured results.
-
-## Phase 3 — Adaptive routing
-- [ ] Define a small set of task categories
-- [ ] Implement simple auditable routing rules first
-- [ ] Provide fallback when preferred model does not fit memory
-- [ ] Compare routing quality against a single-model baseline
-
-## Phase 4 — Resource management
-- [ ] Load/unload separate models on demand
-- [ ] Apply configurable RAM/VRAM ceilings
-- [ ] Implement cancellation and error recovery
-- [ ] Investigate caching with a measurable baseline
-
-## Phase 5 — Quality and efficiency
-- [ ] Record tokens/sec, first-token latency, peak RAM/VRAM
-- [ ] Evaluate representative tasks against baseline answers
-- [ ] Measure energy only with appropriate measurement tools
-- [ ] Report methodology and hardware with every benchmark
-
-## Phase 6 — Productization
-- [ ] Define stable API
-- [ ] Build optional UI
-- [ ] Package tested desktop releases
-- [ ] Expand platform support only after verification
-
-## Research backlog (not promises)
-MoE, sparse activation, speculative decoding, early-exit inference, distillation, ARM/mobile backends and WebGPU. Each needs feasibility analysis and measured evaluation before adoption.
-
-## Collaboration rule
-Favor **small, reviewed PRs**. Keep scope narrow enough for contributors with limited Claude / OpenCode token budgets.
+Routage par tâche, gestion du budget mémoire sur davantage d’appareils et backends mobiles ou web sont des **pistes**, pas des fonctions garanties. La [vision d’origine](docs/VISION-INITIALE.md) explique le projet ; la [feuille de route historique](https://github.com/Axis968/Loom-AI/blob/b479373bfc0a7a88c4421464e323c515664494a0/ROADMAP.md) conserve les hypothèses initiales. Le code publié est sous [licence MIT](LICENSE).
