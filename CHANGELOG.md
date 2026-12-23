@@ -1,5 +1,12 @@
 # Journal des versions
 
+## 24 décembre 2026 : bilan de recherche, sans nouvelle release
+
+- Ajout des résultats Opti24 CPU, éco/veille et XPU séparés ; [mesures](docs/benchmarks/2026-12-24-nerial-opti24.md).
+- Mise à jour du diagnostic dialogue et du seuil de corpus. Les poids, dialogues et tests réservés ne sont pas distribués.
+- Navigation, feuille de route, rôles de contribution et instructions de reproduction revues. Correction des comparaisons Micro (entropie croisée vs perte auxiliaire).
+- Tests publics du banc documentaire et de son contrat ajoutés à la CI.
+
 ## 23 décembre 2026 : mise à jour documentaire, pas une release
 
 - Publication de résultats agrégés distincts : évaluation des trois candidats Nérial sur 40 cas et comparaison des moteurs CPU Linux V1/V2/Lite. Voir [le bilan chiffré](docs/ETAT-DU-PROJET.md).

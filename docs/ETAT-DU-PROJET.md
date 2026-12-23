@@ -1,6 +1,6 @@
 # Loom AI : état du projet
 
-**Mise à jour : 23 décembre 2026 (heure de Paris).** Les tests de conversation, les mesures du moteur et les essais documentaires répondent à trois questions différentes. Les chiffres ci-dessous ne forment pas un score global.
+**Mise à jour : 24 décembre 2026 (heure de Paris).** Les tests de conversation, les mesures du moteur et les essais documentaires répondent à trois questions différentes. Les chiffres ci-dessous ne forment pas un score global.
 
 ## Candidat Nérial
 
@@ -17,6 +17,10 @@ Le 22 décembre, l’équipe a évalué trois checkpoints figés sur **les même
 | Dialogue r3 (après ajustement supervisé) | 0/10 | 0/10 | 0/10 | 0/10 | **0/40** |
 
 Pour chaque candidat, 30 cas admettaient une vérification automatique. Des évaluateurs IA, et non des lecteurs humains, ont aussi examiné les réponses de RAW r3 et Dialogue r3 ; pour RAW r4, la relecture à l’aveugle a porté sur les 10 cas de français. Ces résultats internes ne démontrent pas de conversation fiable. Les questions, corrigés, sorties et poids ne sont pas publiés. Ce panel de 40 cas est **distinct** des 32 paires du contrôle contrastif ci-dessous.
+
+### Dernier contrôle indépendant (23 décembre)
+
+RAW r4 et Dialogue r3+ : chacun **0/32** sur un autre panel de 32 réponses à produire (16 paires), distinct du panel historique. Le corpus de dialogue qualifié réunit actuellement 63 réponses d'entraînement dans 44 familles et 14 réponses de développement dans 12 familles, sans dialogue DEV multi-tour qualifié. Prochain essai en attente du seuil de 50 familles train et 20 DEV avec du multi-tour réel. La cible de 26/32 est un objectif sur ce panel, non un score de maturité global. Aucun changement de poids à cette étape.
 
 ### Contrôles antérieurs
 
@@ -47,6 +51,10 @@ Le 23 décembre (heure de Paris), l’équipe a mesuré la mémoire et le débit
 **Parité, contrôlée séparément.** Sur neuf préfixes de 6 à 512 tokens, les 121 décisions gloutonnes contrôlées et les motifs d’arrêt concordent. Les logits ne sont pas identiques bit à bit : écart absolu maximal observé de 1,097 × 10⁻⁵. Cette comparaison ne garantit pas la même sortie sur toute entrée et ne change pas le score conversationnel.
 
 **Plateforme et accès.** Une génération avec le moteur natif antérieur a été vérifiée sur un CPU Windows. **Le paquet Lite n’a pas été exécuté sous Windows.** Les mesures Linux ne valent pas pour un autre système ou pour Studio. Aucun poids du candidat, paquet Lite ni jeu de vérification réservé n’accompagne ce bilan.
+
+### 24 décembre : Opti24
+
+À poids FP32 identiques, Opti24 réduit le pic de processus à contexte 512 de 211,76 à 182,71 Mio et la durée de quatre tours de 397,84 à 295,99 ms face à Lite r3+, sur CPU Linux à trois threads. Les 142/142 choix gloutons concordants mesurent la fidélité au moteur de référence, pas la qualité du dialogue. Sur Intel Arc A750, un autre candidat XPU réduit la VRAM mais perd en débit ; il n'est pas retenu. [Protocole, mesures et limites](benchmarks/2026-12-24-nerial-opti24.md).
 
 ## Bilan historique des autres composants (21 décembre 2026)
 

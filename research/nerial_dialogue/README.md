@@ -4,6 +4,8 @@ Extension expérimentale du modèle **Dialogue B** (conversation française), di
 
 Dialogue B est un Transformer causal de petite taille : 3 blocs, largeur 64, contexte de 128 tokens, 173 entrées fixes et 64 emplacements de recopie. Le candidat B+ agrandit le vocabulaire fixe à 1 342 entrées et conserve les 64 emplacements dynamiques. Il compte 314 878 paramètres, contre 164 077 pour Dialogue B. L’inférence utilise les poids et la conversation uniquement, sans API, moteur externe, dictionnaire de réponses ni sélection de gabarits.
 
+[Le candidat Nérial 29,8 M et ses évaluations sont décrits séparément](../../docs/ETAT-DU-PROJET.md). Les mesures B/B+ de ce dossier ne sont pas celles du 29,8 M.
+
 ## Essayer les tests publics
 
 Dans ce dossier, avec Python ≥ 3.10, PyTorch CPU et NumPy déjà installés :

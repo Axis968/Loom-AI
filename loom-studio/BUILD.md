@@ -30,7 +30,7 @@ Le dépôt ne fournit ni lien de téléchargement ni accès aux poids. Si vous p
 | Loom-Studio-0.6.0/source/model/meta.json | model/meta.json |
 | Loom-Studio-0.6.0/source/model/weights.bin | model/weights.bin |
 
-Ne remplacez pas ces fichiers avec initial.pt, un checkpoint d'une autre architecture ou une conversion au hasard. Le moteur de cette version cible **Nérial Dialogue B**, pas Nérial 15M. Les poids, leur manifeste et les traces privées restent ignorés par Git ; ne les validez pas avec git add -f.
+Ne remplacez pas ces fichiers avec initial.pt, un checkpoint d'une autre architecture ou une conversion au hasard. Le moteur de cette version cible **Nérial Dialogue B**, ni Nérial 15 M, ni Nérial 29,8 M. Les fichiers .pt, ONNX ou GGUF ne sont pas importables dans cette version. Les poids, leur manifeste et les traces privées restent ignorés par Git ; ne les validez pas avec git add -f.
 
 ```bash
 cargo test --locked --features embedded-model

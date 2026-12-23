@@ -5,10 +5,12 @@ Le Lead fixe le SHA du commit de release. Chacun travaille sur la même révisio
 Après [installation](WINDOWS.md), choisir une seule ligne correspondant au poste.
 
 ~~~powershell
-& $py -m nerial.distributed.engine run lead --device cpu
-& $py -m nerial.distributed.engine run lead --device xpu
-& $py -m nerial.distributed.engine run django --device cuda
-& $py -m nerial.distributed.engine run simao --device cuda
+$ckpt = Read-Host 'Chemin complet de votre initial.pt Sanity autorisé'
+& $py -m nerial.tools.checkpoint --verify $ckpt
+& $py -m nerial.distributed.engine run lead --device cpu --checkpoint $ckpt
+& $py -m nerial.distributed.engine run lead --device xpu --checkpoint $ckpt
+& $py -m nerial.distributed.engine run django --device cuda --checkpoint $ckpt
+& $py -m nerial.distributed.engine run simao --device cuda --checkpoint $ckpt
 ~~~
 
 Commencer par float32 puis utiliser --precision bfloat16 ou --precision float16 pour des essais séparés. Un dossier neuf par tâche dans runs. Chaque essai répète trois fois la même fenêtre. Le débit ne mesure pas un entraînement soutenu. Préserver les erreurs, sans remplacer un appareil indisponible par un autre sous son nom.

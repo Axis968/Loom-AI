@@ -110,8 +110,7 @@ Le workflow CPU est défini dans [CI](../.github/workflows/ci.yml). La copie his
 Détails, protocole et limites dans [docs/BENCHMARKS.md](BENCHMARKS.md).
 
 - **Qualité** (`val_ppl`, 16 384 tokens) : MoE 34,00 ; dense iso-actif 33,80 ;
-  dense iso-total 34,09. Le MoE fait jeu égal à ce budget mais ne dépasse pas
-  les denses appariés ; le routage reste équilibré et peu spécialisé
+  dense iso-total 34,09. Le MoE se situe entre les deux denses sur cet essai ; les différences de perplexité sont faibles et une seule graine ne permet pas de généraliser. Le routage reste équilibré et peu spécialisé
   (8/8 experts actifs par couche, entropie d'usage 98,9 % du max).
 - **Débit GPU** (inférence, batch 4 × 256) : MoE 19 417 tok/s contre 95 525
   pour le dense iso-actif et 96 473 pour le dense iso-total ; en entraînement

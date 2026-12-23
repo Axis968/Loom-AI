@@ -1,7 +1,6 @@
 # Journal des décisions techniques (ADR)
 
-Chaque décision structurante de LOOM Micro v0.1 est consignée ici avec son
-contexte, ses conséquences et son statut. Statuts : **Adoptée** (implémentée et
+ADR-001 à ADR-019 documentent LOOM Micro v0.1. Les décisions ultérieures nomment explicitement le modèle concerné. Statuts : **Adoptée** (implémentée et
 testée), **Prévue** (planifiée, non implémentée).
 
 ---
@@ -262,3 +261,9 @@ testée), **Prévue** (planifiée, non implémentée).
 - **Conséquences** : reprise exacte (poids et perte) sur CPU ; sémantique
   explicite entre horizon et point d'arrêt.
 - **Statut** : Adoptée.
+
+## ADR-020 — Nérial 29,8 M : séparer vitesse d'inférence et qualité du dialogue (24 décembre 2026)
+
+- **Décision** : conserver les poids de référence ; Opti24 CPU a des gains mesurés et une parité des choix sur le panel testé. Ne pas promouvoir le candidat XPU plus lent. La reprise d'un essai dialogue dépend du seuil de diversité et du contrôle multi-tour décrits dans la [feuille de route](../ROADMAP.md).
+- **Conséquences** : pas de promotion dans Studio sur la seule baisse de mémoire. Les cas et réponses de test restent privés ; seuls les résultats agrégés sont publiés.
+- **Statut** : Adoptée pour le protocole de recherche. [Rapport](benchmarks/2026-12-24-nerial-opti24.md).
