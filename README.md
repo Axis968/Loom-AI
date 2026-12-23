@@ -1,37 +1,38 @@
-<img src="loom-studio/assets/icon.png" width="56" height="56" alt="Icône de Loom Studio">
+<p align="center"><img src="loom-studio/assets/icon.png" width="96" height="96" alt="Logo Loom"></p>
 
 # Loom AI
 
-Loom AI développe des modèles de langage et des outils pour les faire tourner sur un ordinateur personnel. Ce dépôt permet d’essayer **Loom Micro**, de compiler **Loom Studio** et de consulter les résultats de la recherche sur **Nérial**. Ces trois projets ne désignent pas le même modèle.
+**Intelligence, reimagined.** Un projet indépendant de recherche sur les modèles de langage et leur exécution locale. Notre ambition est de rendre l'IA plus accessible sur les ordinateurs personnels, avec des modèles propres et des outils mesurables.
 
-## Que puis-je essayer ?
+[Débuter avec Micro](docs/LOOM-MICRO-V0.1.md) · [État du projet](docs/ETAT-DU-PROJET.md) · [Roadmap](ROADMAP.md) · [Contribuer](CONTRIBUTING.md)
 
-| Projet | Disponible ici | Pour commencer |
+## Projets
+
+| Projet | Disponibilité | Démarrer |
 | --- | --- | --- |
-| **Loom Micro v0.1** | Un petit modèle qui complète du texte. Il n’active qu’une partie de ses experts à chaque token. Code, mesures et poids de cette version sont publics. | [Guide Micro](docs/LOOM-MICRO-V0.1.md) · [Release v0.1.0](https://github.com/Axis968/Loom-AI/releases/tag/v0.1.0) |
-| **Loom Studio 0.6** | L’interface de bureau en Rust. Un clone public démarre **sans poids et sans moteur de conversation**. | [Compiler et lancer l’interface](loom-studio/BUILD.md) |
-| **Nérial** | Les tests publics de Phase 1 et les expériences historiques Dialogue B/B+. Le candidat récent de 29,8 M de paramètres n’est ni téléchargeable ni intégré à la version publique de Studio. | [Tests Phase 1](nerial/docs/WINDOWS.md) · [Résultats B/B+](research/nerial_dialogue/RÉSULTATS.md) |
-| **Pilote PDF** | Douze PDF fictifs, six questions publiques et un banc pour vérifier les réponses et leurs citations. Le pilote Qwen est distinct de Nérial et n’est pas validé. | [Essayer le banc](demo-documents/README.md) · [Critères de passage](docs/PILOTE-DOCUMENTAIRE.md) |
+| **Loom Micro v0.1** | Prototype de complétion MoE, 73,44 M paramètres. Deux experts sur huit par token et par couche. Code et poids publics. | [Guide](docs/LOOM-MICRO-V0.1.md) · [Release](https://github.com/Axis968/Loom-AI/releases/tag/v0.1.0) |
+| **Nérial 29,8 M** | Modèle expérimental, poids et tokenizer privés. Code Phase 1 et résultats de recherche distincts. | [État](docs/ETAT-DU-PROJET.md) · [Tests Phase 1](nerial/docs/WINDOWS.md) |
+| **Loom Studio 0.6** | Sources de l'interface Rust/Iced ; pas d'EXE ni de modèle inclus. Le build public ne génère pas de réponses. | [Compiler](loom-studio/BUILD.md) |
+| **Pilote PDF** | Corpus fictif de 12 PDF, six exemples et banc public. Le pilote Qwen, distinct de Nérial, n'est pas validé. | [Démo](demo-documents/README.md) · [Seuils](docs/PILOTE-DOCUMENTAIRE.md) |
 
-## Où en est Nérial ?
+## Derniers résultats · 24 décembre 2026
 
-**Conversation : 0/40.** Les trois candidats de 29 794 176 paramètres (RAW r3, RAW r4 et Dialogue r3) ont échoué sur les mêmes 40 situations de français, de suivi de consigne, de mémoire et de logique. Aucun ne peut être présenté comme un assistant fiable.
+**Nérial reste expérimental.** RAW r4 et Dialogue r3+ : chacun 0/32 sur le panel récent. Les résultats du panel historique de 40 cas restent séparés. Aucune compétence conversationnelle fiable n'est démontrée.
 
-**Inférence : moins de mémoire, pas de nouveau modèle.** Sur CPU Linux, le pic mémoire médian du processus pour une génération courte est passé de **389,44 à 169,21 Mio** entre les moteurs V2 et Lite, à poids FP32 inchangés. Lite n’a pas été vérifié sous Windows. [Lire le protocole, les mesures et leurs limites](docs/ETAT-DU-PROJET.md).
+**Opti24, moteur CPU :** le pic mémoire à 512 tokens passe de **211,76 à 182,71 Mio** (−13,7 %), quatre tours de **397,84 à 295,99 ms** (−25,6 %) et le temps CPU de 758,84 à 644,57 ms, sur Linux, trois threads et poids FP32 inchangés. 142/142 choix gloutons concordants sur les cas contrôlés. Le candidat XPU Windows économise de la VRAM mais ralentit légèrement, il n'est pas retenu.
 
-## Démarrer avec Nérial
+[Rapport Opti24 : protocole, résultats et limites](docs/benchmarks/2026-12-24-nerial-opti24.md). Ces chiffres mesurent le moteur, pas l'intelligence. Aucun nouveau poids ni binaire public n'est annoncé.
 
-Le [guide Windows](nerial/docs/WINDOWS.md) permet d’installer les dépendances CPU et de lancer les tests de Phase 1 **sans télécharger de poids**. Ces tests vérifient le code, pas la qualité du français. Pour ouvrir l’interface de Studio, depuis un clone et avec Rust/Cargo installés :
+## Démarrer sans poids privés
 
-```sh
-cd loom-studio
-cargo run --locked
-```
+- [Loom Micro](docs/LOOM-MICRO-V0.1.md) : télécharger les fichiers de la seule release actuelle et suivre le guide.
+- [Nérial Phase 1](nerial/docs/WINDOWS.md) : exécuter les tests du code, sans télécharger de poids.
+- [Loom Studio](loom-studio/BUILD.md) : depuis un clone, lancer `cd loom-studio`, puis `cargo run --locked` avec Rust/Cargo installés.
 
-## Loom Micro v0.1
+## Contribuer à Loom AI
 
-Pour générer un premier texte avec les poids publics, suivre le [guide Micro](docs/LOOM-MICRO-V0.1.md). Les [benchmarks Micro](docs/BENCHMARKS.md) comparent cette architecture à deux modèles denses sur le même matériel ; leurs résultats ne s’appliquent pas à Nérial.
+Nous cherchons notamment des contributeurs en **data engineering** (dialogues français, provenance, séparation des jeux) et **développement full-stack** (Studio, intégration locale, UX). Commencez par une petite tâche vérifiable, sans accès aux poids privés.
 
-[État du projet](docs/ETAT-DU-PROJET.md) · [Feuille de route](ROADMAP.md) · [Contribuer](CONTRIBUTING.md) · [Licence MIT du code](LICENSE)
+[Guide de contribution](CONTRIBUTING.md) · [Documentation](docs/INDEX.md) · [Historique](CHANGELOG.md) · [Licence MIT du code](LICENSE)
 
-La licence du code n’accorde pas de droits supplémentaires sur les données, les dépendances tierces ou les poids privés.
+Les données, dépendances tierces et poids restent soumis à leurs propres conditions.

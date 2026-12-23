@@ -9,6 +9,17 @@ Thanks for helping build Loom AI.
 4. Make a focused change and include tests or a reproducible manual test.
 5. Open a pull request describing what changed and what was actually tested.
 
+## Where to contribute
+
+Current responsibilities include technical direction and model architecture, ML training and runtime, and independent QA/evaluation.
+
+Two areas seeking contributors:
+
+- **French dialogue data engineer:** document provenance and reuse terms, deduplicate by dialogue family, and validate human-authored multi-turn exchanges across disjoint splits. Share aggregate checks, not private examples.
+- **Full-stack developer (Loom Studio):** connect native inference to the existing interface; add an integration test covering model selection, streaming and explicit errors. No silent fallback.
+
+Start by opening a focused issue with one deliverable and a test that can be performed without private weights or evaluation data.
+
 ## Branch policy
 - Do **not** push directly to `main`.
 - Do not force-push shared branches.

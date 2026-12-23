@@ -1,5 +1,7 @@
 # Benchmarks LOOM Micro v0.1 — protocole et résultats mesurés
 
+Pour Nérial 29,8 M, voir [le bilan Opti24](benchmarks/2026-12-24-nerial-opti24.md). Les mesures ci-dessous concernent exclusivement Loom Micro v0.1.
+
 Tous les chiffres de ce document proviennent d'exécutions réelles sur la machine
 décrite ci-dessous, avec les JSON bruts conservés dans `benchmarks/results/`.
 Aucune valeur n'est estimée ni extrapolée. Quand une mesure est décevante pour
@@ -37,8 +39,8 @@ ininterrompu, sur CPU).
 ## 3. Corpus et tokenizer
 
 - 4 textes français du domaine public (Project Gutenberg) :
-  `verne_20000_lieues.txt` (5 097 o), `trois_mousquetaires.txt` (13 951 o),
-  `les_miserables_t1.txt` (17 489 o), `madame_bovary.txt` (14 155 o).
+  `verne_20000_lieues.txt` (Gutenberg 5097), `trois_mousquetaires.txt` (Gutenberg 13951),
+  `les_miserables_t1.txt` (Gutenberg 17489), `madame_bovary.txt` (Gutenberg 14155).
 - Tokenizer BPE byte-level entraîné sur ces 4 fichiers : `vocab_size=4096`,
   tokens spéciaux `pad=0, bos=1, eos=2, unk=3`.
 - Encodage : **1 114 706 tokens** (`data/processed/tokens.bin`, 2,1 Mo).
@@ -49,7 +51,7 @@ ininterrompu, sur CPU).
 Même protocole pour les 3 presets (`configs/micro_moe.yaml`,
 `configs/micro_dense_iso_active.yaml`, `configs/micro_dense_iso_total.yaml`) :
 
-- 2 000 pas, batch 8, `seq_len=256`, soit **4 096 000 tokens** vus (un passage).
+- 2 000 pas, batch 8, `seq_len=256`, soit **4 096 000 positions de tokens** vues (avec répétitions).
 - AdamW (`lr=6e-4`, warmup 50 pas, cosinus jusqu'à 10 % du lr, wd 0,1,
   β=(0,9 ; 0,95), clip 1,0), autocast bf16 CUDA, seed 1337.
 - Validation toutes les 200 pas sur 8 batchs × 8 × 256 = **16 384 tokens**
@@ -62,7 +64,7 @@ Même protocole pour les 3 presets (`configs/micro_moe.yaml`,
 | `micro_dense_iso_active` | 26 223 104 | 26 223 104 (100 %) | **3,5204** | **33,80** | 3,5204 | 2,9697 | 43 221 tok/s | 661,9 Mio |
 | `micro_dense_iso_total` | 73 409 024 | 73 409 024 (100 %) | 3,5290 | 34,09 | 3,5290 | 2,8409 | 21 227 tok/s | 1 528,6 Mio |
 
-Courbes de validation (`val_loss`) :
+Courbes de validation (`val_loss`, incluant la perte auxiliaire pour le MoE) :
 
 | Pas | `micro_moe` | `micro_dense_iso_active` | `micro_dense_iso_total` |
 |---|---|---|---|
@@ -77,13 +79,7 @@ Courbes de validation (`val_loss`) :
 | 1800 | 3,5494 | 3,5412 | 3,5438 |
 | 2000 | 3,5368 | 3,5204 | 3,5290 |
 
-**Lecture honnête** : sur ce budget (2 000 pas, 1,1 M tokens), le MoE rejoint
-les denses appariés à quelques centièmes de nat près, mais **ne les dépasse
-pas** : le dense iso-actif reste le meilleur en validation (−0,006 nat face au
-MoE), le dense iso-total est à −0,008 nat. Le budget d'entraînement est trop
-court pour que la spécialisation des experts paie ; le routage reste par ailleurs
-très uniforme (section 6). Les 3 modèles produisent du français grammatical
-localement cohérent mais le contenu dérive (corpus minuscule).
+**Lecture honnête** : sur cette exécution de 2 000 pas (corpus de 1,1 M tokens), le dense iso-actif a la meilleure entropie croisée (3,5204), suivi du MoE (3,5263), puis du dense iso-total (3,5290). Les écarts sont faibles ; la perte auxiliaire de routage n'entre pas dans cette comparaison et une seule graine ne permet pas de généraliser. Le routage reste uniforme (section 6). Les trois modèles produisent du français localement cohérent, mais le contenu dérive.
 
 Échantillons finaux (`sample.txt`, générés avec les seuls poids du modèle,
 `max_new_tokens=80`, `temperature=0.8`, `top_k=40`, `top_p=0.9`, prompt

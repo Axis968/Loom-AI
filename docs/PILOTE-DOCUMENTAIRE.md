@@ -6,6 +6,8 @@ Sur un poste local, permettre à une personne de poser une question en français
 
 **Statut : pas validé.** Le [lot public](../demo-documents/) contient 12 PDF fictifs (25 pages), six exemples et un banc vérifié avec des sorties factices. Un essai privé distinct du pilote Qwen a donné, selon le relevé de l’équipe, **13/30 et une citation fausse**. Le résultat n’a pas été reproduit publiquement ; il ne s’agit pas d’un score de Nérial. [Bilan et limites](ETAT-DU-PROJET.md).
 
+Les 15 « je ne trouve pas » signalés sont des abstentions explicites, pas des sorties vides. Sur 20 cas répondables et 10 cas demandant un refus ou une clarification, au moins 5 abstentions portent donc sur des cas répondables. Une réponse munie d'une source ne compte comme correcte que si sa page étaye effectivement la réponse. Le détail des verdicts n'est pas publié.
+
 ## Prototype minimal
 
 1. **Données.** Utiliser un dossier dont l’usage est autorisé. Vérifier les pages réelles, les doublons, les scans illisibles, les versions et les droits. Ne jamais publier les documents, les extraits confidentiels ou les réponses d’évaluation.

@@ -1,3 +1,5 @@
+# Archive historique non exécutée par GitHub Actions.
+# Workflow actif : .github/workflows/ci.yml (ne pas copier sans revue).
 name: CI
 
 on:
