@@ -40,3 +40,6 @@ Quatre discussions distinctes intercalées sur le même CPU Linux : session immu
 Audit séparé de douze semaines d'[Oracle 2010](https://fr.wikipedia.org/wiki/Wikip%C3%A9dia:Oracle) : 519 sujets, 405 chaînes question/réponse parentées, dix séquences à quatre tours ; aucun ajout qualifié après les contrôles de contenu, longueur, familles et auteurs. Cinq autres pistes n'ont fourni aucun exemple admissible. Ces chiffres ne se cumulent pas avec les audits d'autres années. La validation reste à 14 réponses DEV, 12 familles et 0 multi-tour ; seuil 20 réponses, 20 familles et 1 suivi authentique. Aucun essai d'entraînement lancé ; le dernier score de communication scellé (0/32) n'est pas un score de ces benchmarks. Les éléments permettant la reprise exacte doivent être récupérés et vérifiés avant le pilote.
 
 [État de Nérial](../ETAT-DU-PROJET.md) · [Feuille de route](../../ROADMAP.md). Aucune nouvelle release, aucun poids ni corpus privé dans le dépôt.
+
+
+**Complément de QA du même jour :** la parité est désormais explicitement contredite par deux divergences sur 648 générations diagnostiques corrélées et deux inversions top-1 sur 46 728 positions techniques. Une étude indépendante inter-familles révèle six autres inversions. Voir le [rapport natif, éco et QA](2026-12-24-nerial-eco-qa.md). Opti24 FP32 demeure la référence, aucun remplacement automatique.
