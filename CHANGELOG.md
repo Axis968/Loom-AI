@@ -1,6 +1,7 @@
 # Journal des versions
 
 ## 24 décembre 2026 : bilan de recherche, sans nouvelle release
+- [Suite natif, éco et QA étendue](docs/benchmarks/2026-12-24-nerial-eco-qa.md) : +94,0 % de débit sur une série, −37,2 % de RAM, contre-exemples de fidélité documentés ; aucun modèle public ni entraînement.
 
 - [Tuiles16 et multi-conversations](docs/benchmarks/2026-12-24-nerial-tuiles16.md) : mesures CPU supplémentaires, même tokenizer, aucun nouvel entraînement.
 - Ajout du [bilan compression et moteur natif](docs/benchmarks/2026-12-24-nerial-compression.md) ; seuil de corpus corrigé ; pas de promotion Q4, aucun nouvel entraînement ni poids distribués.
