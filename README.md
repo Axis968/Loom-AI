@@ -23,9 +23,9 @@
 
 **Essais suivants :** Q4 accéléré atteint 455,63 tokens/s contre 175,35 en FP32, avec 111,69 Mio contre 184,67 Mio sur un contrôle CPU Linux à trois threads. Mais seulement 2/8 sorties diagnostiques concordent : Q4 n'est pas retenu comme défaut. Le moteur natif FP32 réduit le pic de mémoire d'environ 8 % et conserve les sorties vérifiées. Aucun nouvel entraînement n'a été exécuté, faute de données DEV qualifiées suffisantes.
 
-**Tuiles16 :** les essais à trois threads confirment +64,6 à +69,5 % de débit de réponse et environ −32 % de RAM active, avec 6/6 sorties concordantes mais toujours 0/6 correctes. Un contrôle technique séparé atteint +88,3 % en décodage. La référence FP32 est conservée.
+**Tuiles16 :** les essais à trois threads confirment +64,6 à +69,5 % de débit de réponse et environ −32 % de RAM active, avec 6/6 sorties concordantes mais toujours 0/6 correctes. Un contrôle technique séparé atteint +88,3 % en décodage. Le frontal natif Tuiles16 atteint ensuite +94,0 % de débit et −37,2 % de pic RSS face à Opti24 sur six réponses (Linux AVX2 forcé, 4 paires), mais la QA élargie relève 2 divergences sur 648 générations corrélées. La référence FP32 est conservée.
 
-[Rapport Opti24](docs/benchmarks/2026-12-24-nerial-opti24.md) · [Compression et natif](docs/benchmarks/2026-12-24-nerial-compression.md) · [Tuiles16 et multi-conversations](docs/benchmarks/2026-12-24-nerial-tuiles16.md). Ces chiffres concernent l'exécution, pas l'intelligence. Aucun nouveau poids ni binaire public n'est annoncé.
+[Rapport Opti24](docs/benchmarks/2026-12-24-nerial-opti24.md) · [Compression et natif](docs/benchmarks/2026-12-24-nerial-compression.md) · [Tuiles16 et multi-conversations](docs/benchmarks/2026-12-24-nerial-tuiles16.md) · [Natif, éco et QA étendue](docs/benchmarks/2026-12-24-nerial-eco-qa.md). Ces chiffres concernent l'exécution, pas l'intelligence. Aucun nouveau poids ni binaire public n'est annoncé.
 
 ## Démarrer sans poids privés
 
