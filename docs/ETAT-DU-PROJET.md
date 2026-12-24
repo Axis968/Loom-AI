@@ -60,6 +60,10 @@ Le 23 décembre (heure de Paris), l’équipe a mesuré la mémoire et le débit
 
 Q4 accéléré, comparé à Opti24 à trois threads sur six paires de processus : 184,67 → 111,69 Mio et 175,35 → 455,63 tokens/s. Seulement 2/8 productions diagnostiques concordent et 0/8 sont correctes pour les deux moteurs ; pas de promotion. Un moteur natif FP32 conserve les sorties vérifiées et réduit le pic de processus de 186,29 à 171,63 Mio (quatre paires). Aucun progrès conversationnel démontré, aucun poids changé. [Rapport des essais](benchmarks/2026-12-24-nerial-compression.md).
 
+### 24 décembre : Tuiles16 et partage de session
+
+Sur six réponses indépendantes, 197,91 → 325,67 tok/s et 174,06 → 117,39 Mio (AVX-512 Linux, 3T) ; AVX2 forcé dans une série distincte : 235,86 → 399,82 tok/s et 174,04 → 118,00 Mio. Les six réponses restent identiques, 0/6 correctes. Accord de 2 285/2 285 choix sur DEV sous contexte humain imposé. Un moteur multi-conversations FP32 partage les poids et réduit la PSS de 159,02 à 152,23 Mio pour quatre discussions, sans gain de mémoire mono-chat significatif. Un audit supplémentaire de 519 sujets Oracle et cinq autres sources n'apporte aucun dialogue admissible ; entraînement en attente. [Mesures et limites](benchmarks/2026-12-24-nerial-tuiles16.md).
+
 ## Bilan historique des autres composants (21 décembre 2026)
 
 **Loom Studio 0.6 est un prototype de bureau vérifié. Nérial reste un modèle de recherche. Le pilote documentaire n’est pas encore validé.**
