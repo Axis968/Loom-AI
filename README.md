@@ -21,7 +21,9 @@
 
 **Opti24, moteur CPU :** le pic mémoire à 512 tokens passe de **211,76 à 182,71 Mio** (−13,7 %), quatre tours de **397,84 à 295,99 ms** (−25,6 %) et le temps CPU de 758,84 à 644,57 ms, sur Linux, trois threads et poids FP32 inchangés. 142/142 choix gloutons concordants sur les cas contrôlés. Le candidat XPU Windows économise de la VRAM mais ralentit légèrement, il n'est pas retenu.
 
-[Rapport Opti24 : protocole, résultats et limites](docs/benchmarks/2026-12-24-nerial-opti24.md). Ces chiffres mesurent le moteur, pas l'intelligence. Aucun nouveau poids ni binaire public n'est annoncé.
+**Essais suivants :** Q4 accéléré atteint 455,63 tokens/s contre 175,35 en FP32, avec 111,69 Mio contre 184,67 Mio sur un contrôle CPU Linux à trois threads. Mais seulement 2/8 sorties diagnostiques concordent : Q4 n'est pas retenu comme défaut. Le moteur natif FP32 réduit le pic de mémoire d'environ 8 % et conserve les sorties vérifiées. Aucun nouvel entraînement n'a été exécuté, faute de données DEV qualifiées suffisantes.
+
+[Rapport Opti24](docs/benchmarks/2026-12-24-nerial-opti24.md) · [Nouveaux essais de compression et natif](docs/benchmarks/2026-12-24-nerial-compression.md). Ces chiffres concernent l'exécution, pas l'intelligence. Aucun nouveau poids ni binaire public n'est annoncé.
 
 ## Démarrer sans poids privés
 

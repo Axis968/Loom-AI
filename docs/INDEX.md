@@ -7,7 +7,7 @@
 | Tester le modèle public | [Loom Micro v0.1](LOOM-MICRO-V0.1.md) |
 | Comprendre Micro | [Architecture](ARCHITECTURE.md) · [Portabilité](PORTABILITY.md) |
 | Consulter les mesures Micro | [Benchmarks](BENCHMARKS.md) |
-| Consulter les dernières mesures Nérial | [Opti24](benchmarks/2026-12-24-nerial-opti24.md) · [XPU historique](benchmarks/2026-12-21-loombench-xpu.md) |
+| Consulter les dernières mesures Nérial | [Opti24](benchmarks/2026-12-24-nerial-opti24.md) · [Compression et moteur natif](benchmarks/2026-12-24-nerial-compression.md) · [XPU historique](benchmarks/2026-12-21-loombench-xpu.md) |
 | Reproduire les tests Phase 1 | [Guide Windows](../nerial/docs/WINDOWS.md) · [Protocole](../nerial/docs/BENCHMARK-SPEC.md) |
 | Compiler l'application | [Loom Studio](../loom-studio/BUILD.md) |
 | Tester le banc documentaire | [Démo PDF](../demo-documents/README.md) · [Protocole](PILOTE-DOCUMENTAIRE.md) |
