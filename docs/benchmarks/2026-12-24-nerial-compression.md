@@ -34,3 +34,6 @@ Le corpus qualifié restauré contient 63 réponses TRAIN distinctes (44 famille
 ## Limites et disponibilité
 
 Ni performance CPU Windows, ni GPU, ni VRAM, ni watts mesurés dans cette campagne. Aucun nouveau modèle, binaire, tokenizer, corpus de dialogue ou poids ne sont distribués par ce rapport. Les mesures sont internes et la parité est bornée aux cas effectivement vérifiés. [Référence Opti24](2026-12-24-nerial-opti24.md) · [État du projet](../ETAT-DU-PROJET.md).
+
+
+Une [campagne ultérieure le même jour](2026-12-24-nerial-tuiles16.md) étudie un noyau FP16/FP32 plus conservateur et le partage de session ; les résultats ci-dessus restent les mesures originales.
