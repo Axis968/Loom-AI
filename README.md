@@ -25,7 +25,7 @@
 
 **Tuiles16 :** les essais à trois threads confirment +64,6 à +69,5 % de débit de réponse et environ −32 % de RAM active, avec 6/6 sorties concordantes mais toujours 0/6 correctes. Un contrôle technique séparé atteint +88,3 % en décodage. Le frontal natif Tuiles16 atteint ensuite +94,0 % de débit et −37,2 % de pic RSS face à Opti24 sur six réponses (Linux AVX2 forcé, 4 paires), mais la QA élargie relève 2 divergences sur 648 générations corrélées. La référence FP32 est conservée.
 
-[Rapport Opti24](docs/benchmarks/2026-12-24-nerial-opti24.md) · [Compression et natif](docs/benchmarks/2026-12-24-nerial-compression.md) · [Tuiles16 et multi-conversations](docs/benchmarks/2026-12-24-nerial-tuiles16.md) · [Natif, éco et QA étendue](docs/benchmarks/2026-12-24-nerial-eco-qa.md). Ces chiffres concernent l'exécution, pas l'intelligence. Aucun nouveau poids ni binaire public n'est annoncé.
+[Rapport Opti24](docs/benchmarks/2026-12-24-nerial-opti24.md) · [Compression et natif](docs/benchmarks/2026-12-24-nerial-compression.md) · [Tuiles16 et multi-conversations](docs/benchmarks/2026-12-24-nerial-tuiles16.md) · [Natif, éco et QA étendue](docs/benchmarks/2026-12-24-nerial-eco-qa.md). Ces chiffres concernent l'exécution, pas l'intelligence. Un [essai privé de prose RAW r3](docs/benchmarks/2026-12-24-nerial-rawr3-prose.md) a exécuté 80 étapes : loss prose −4,3 %, dialogue toujours 0/6, candidat non promu. Aucun nouveau poids ni binaire public n'est annoncé.
 
 ## Démarrer sans poids privés
 
