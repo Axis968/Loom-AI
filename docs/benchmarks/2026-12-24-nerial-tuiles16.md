@@ -15,7 +15,7 @@ CPU Linux x86-64 AMD EPYC, ONNX Runtime 1.23.2, trois threads. Quatre paires A/B
 | AVX-512 | 197,91 → 325,67 tok/s (+64,6 %) | 174,06 → 117,39 Mio (−32,6 %) | −46,4 % |
 | Noyau AVX2/F16C forcé | 235,86 → 399,82 tok/s (+69,5 %) | 174,04 → 118,00 Mio (−32,2 %) | −46,6 % |
 
-Dans chaque série, quatre paires sur quatre sont plus rapides. Il n'est pas valide de comparer directement les deux valeurs absolues entre séries, ni d'extrapoler au Ryzen d'un autre ordinateur. Le préremplissage à 512 tokens, dans un autre test à un thread, est plus rapide dans seulement deux paires sur quatre.
+Dans chaque série, quatre paires sur quatre sont plus rapides. Il n'est pas valide de comparer directement les deux valeurs absolues entre séries, ni d'extrapoler au Ryzen d'un autre ordinateur. Le préremplissage à 512 tokens, dans un autre test à un thread, est plus rapide dans seulement deux paires sur quatre. Dans un contrôle supplémentaire à trois threads (quatre paires, entrées fixées), le décodage de 16 décisions passe de 65,94 à 37,51 ms et le pic RSS de 183,95 à 128,30 Mio, mais le préremplissage de 512 tokens ralentit de 118,27 à 129,59 ms (+9,6 %, trois paires sur quatre plus lentes).
 
 ### Fidélité limitée au contrôle
 
