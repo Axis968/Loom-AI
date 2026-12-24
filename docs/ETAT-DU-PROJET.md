@@ -126,3 +126,7 @@ Sur le [lot public](../demo-documents/README.md), **12 PDF fictifs, 25 pages et 
 Un essai distinct du **pilote Qwen** a été rapporté par l’équipe : **13/30**, avec 14 réponses sourcées, une citation fausse et 15 abstentions signalées. Ce sont des totaux communiqués, sans journaux privés ni reproduction publique ; on ne connaît pas la ventilation complète des réponses correctes et des abstentions justifiées. **Le pilote ne passe pas le seuil** : une seule fausse citation suffit à le bloquer. Ce n’est pas un score de Nérial.
 
 **Prochaine vérification :** figer une version corrigée, refaire les six exemples publics puis utiliser un nouveau jeu réservé. Il faut au moins 17/20 réponses exactes avec une page justificative, 10/10 abstentions ou clarifications correctes et zéro fausse citation. [Protocole du pilote](PILOTE-DOCUMENTAIRE.md).
+
+
+### 24 décembre : suite de la soirée, natif, éco et fidélité élargie
+Tuiles16 natif : 168,52 → 326,91 tokens/s (+94,0 %) et 185,57 →116,49 Mio (−37,2 %), sur six réponses non notées, 4 paires Linux 3T AVX2 forcé. La QA élargie détecte 2/648 divergences de génération par rapport au FP32 (variantes corrélées), et deux sur 46 728 positions techniques. Le benchmark DEV de sensibilité question/réponse indique que la vraie question arrive première pour seulement 1/12 réponses. Les profils éco et veille sont optionnels et limités. Aucun nouveau poids, aucune amélioration conversationnelle démontrée ; seuil de corpus inchangé. [Bilan et limites](benchmarks/2026-12-24-nerial-eco-qa.md).
