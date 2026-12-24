@@ -130,3 +130,6 @@ Un essai distinct du **pilote Qwen** a été rapporté par l’équipe : **13/30
 
 ### 24 décembre : suite de la soirée, natif, éco et fidélité élargie
 Tuiles16 natif : 168,52 → 326,91 tokens/s (+94,0 %) et 185,57 →116,49 Mio (−37,2 %), sur six réponses non notées, 4 paires Linux 3T AVX2 forcé. La QA élargie détecte 2/648 divergences de génération par rapport au FP32 (variantes corrélées), et deux sur 46 728 positions techniques. Le benchmark DEV de sensibilité question/réponse indique que la vraie question arrive première pour seulement 1/12 réponses. Les profils éco et veille sont optionnels et limités. Aucun nouveau poids, aucune amélioration conversationnelle démontrée ; seuil de corpus inchangé. [Bilan et limites](benchmarks/2026-12-24-nerial-eco-qa.md).
+
+### 24 décembre : essai RAW-r3 de prose, distinct du dialogue
+80 étapes réellement exécutées sur un parent historique authentifié (29,8 M), 20 480 positions. Loss prose de validation 3,87016 → 3,70303 ; 0/6 en génération de diagnostic, source DEV 843 → 801 choix corrects sur 2 285 positions. Candidat privé non promu. RAW r4 reste absent, comm26 HOLD et moteur natif inchangé. [Rapport](benchmarks/2026-12-24-nerial-rawr3-prose.md).
