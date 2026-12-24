@@ -16,11 +16,11 @@ Le 22 décembre, l’équipe a évalué trois checkpoints figés sur **les même
 | RAW r4 | 0/10 | 0/10 | 0/10 | 0/10 | **0/40** |
 | Dialogue r3 (après ajustement supervisé) | 0/10 | 0/10 | 0/10 | 0/10 | **0/40** |
 
-Pour chaque candidat, 30 cas admettaient une vérification automatique. Des évaluateurs IA, et non des lecteurs humains, ont aussi examiné les réponses de RAW r3 et Dialogue r3 ; pour RAW r4, la relecture à l’aveugle a porté sur les 10 cas de français. Ces résultats internes ne démontrent pas de conversation fiable. Les questions, corrigés, sorties et poids ne sont pas publiés. Ce panel de 40 cas est **distinct** des 32 paires du contrôle contrastif ci-dessous.
+Pour chaque candidat, 30 cas admettaient une vérification automatique. Des évaluateurs IA, et non des lecteurs humains, ont aussi examiné les réponses de RAW r3 et Dialogue r3 ; pour RAW r4, la relecture à l’aveugle a porté sur les 10 cas de français. Ces résultats internes ne démontrent pas de conversation fiable. Les questions, corrigés, sorties et poids ne sont pas publiés. Ce panel de 40 cas est **distinct** du contrôle de 32 réponses (16 paires) ci-dessous.
 
 ### Dernier contrôle indépendant (23 décembre)
 
-RAW r4 et Dialogue r3+ : chacun **0/32** sur un autre panel de 32 réponses à produire (16 paires), distinct du panel historique. Le corpus de dialogue qualifié réunit actuellement 63 réponses d'entraînement dans 44 familles et 14 réponses de développement dans 12 familles, sans dialogue DEV multi-tour qualifié. Prochain essai en attente du seuil de 50 familles train et 20 DEV avec du multi-tour réel. La cible de 26/32 est un objectif sur ce panel, non un score de maturité global. Aucun changement de poids à cette étape.
+RAW r4 et Dialogue r3+ : chacun **0/32** sur un autre panel de 32 réponses à produire (16 paires), distinct du panel historique. Le corpus de dialogue qualifié réunit actuellement 63 réponses d'entraînement dans 44 familles et 14 réponses de développement dans 12 familles, sans dialogue DEV multi-tour qualifié. Le seuil de préparation gelé est de 50 réponses TRAIN distinctes, 20 réponses DEV et 20 familles DEV indépendantes, avec au moins un vrai échange multi-tour DEV et une part tourisme ≤ 40 %. Le 24 décembre une revue de dix archives Oracle (186 sujets) et d'autres sources n'a admis aucune nouvelle famille ; il manque au minimum six réponses DEV, huit familles DEV et un vrai multi-tour DEV. Le seuil reste non atteint. La cible de 26/32 est un objectif sur ce panel, non un score de maturité global. Aucun changement de poids à cette étape.
 
 ### Contrôles antérieurs
 
@@ -55,6 +55,10 @@ Le 23 décembre (heure de Paris), l’équipe a mesuré la mémoire et le débit
 ### 24 décembre : Opti24
 
 À poids FP32 identiques, Opti24 réduit le pic de processus à contexte 512 de 211,76 à 182,71 Mio et la durée de quatre tours de 397,84 à 295,99 ms face à Lite r3+, sur CPU Linux à trois threads. Les 142/142 choix gloutons concordants mesurent la fidélité au moteur de référence, pas la qualité du dialogue. Sur Intel Arc A750, un autre candidat XPU réduit la VRAM mais perd en débit ; il n'est pas retenu. [Protocole, mesures et limites](benchmarks/2026-12-24-nerial-opti24.md).
+
+### 24 décembre : moteur natif et compression expérimentale
+
+Q4 accéléré, comparé à Opti24 à trois threads sur six paires de processus : 184,67 → 111,69 Mio et 175,35 → 455,63 tokens/s. Seulement 2/8 productions diagnostiques concordent et 0/8 sont correctes pour les deux moteurs ; pas de promotion. Un moteur natif FP32 conserve les sorties vérifiées et réduit le pic de processus de 186,29 à 171,63 Mio (quatre paires). Aucun progrès conversationnel démontré, aucun poids changé. [Rapport des essais](benchmarks/2026-12-24-nerial-compression.md).
 
 ## Bilan historique des autres composants (21 décembre 2026)
 

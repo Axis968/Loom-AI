@@ -2,6 +2,7 @@
 
 ## 24 décembre 2026 : bilan de recherche, sans nouvelle release
 
+- Ajout du [bilan compression et moteur natif](docs/benchmarks/2026-12-24-nerial-compression.md) ; seuil de corpus corrigé ; pas de promotion Q4, aucun nouvel entraînement ni poids distribués.
 - Ajout des résultats Opti24 CPU, éco/veille et XPU séparés ; [mesures](docs/benchmarks/2026-12-24-nerial-opti24.md).
 - Mise à jour du diagnostic dialogue et du seuil de corpus. Les poids, dialogues et tests réservés ne sont pas distribués.
 - Navigation, feuille de route, rôles de contribution et instructions de reproduction revues. Correction des comparaisons Micro (entropie croisée vs perte auxiliaire).
