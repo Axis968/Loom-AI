@@ -10,7 +10,7 @@
 
 | Projet | Disponibilité | Démarrer |
 | --- | --- | --- |
-| **Loom Micro v0.1** | Prototype de complétion MoE, 73,44 M paramètres. Deux experts sur huit par token et par couche. Code et poids publics. | [Guide](docs/LOOM-MICRO-V0.1.md) · [Release](https://github.com/Axis968/Loom-AI/releases/tag/v0.1.0) |
+| **Loom Micro v0.1** | Prototype de complétion MoE, 73,44 M paramètres. Deux experts sur huit par token et par couche. Code et poids publics. | [Guide](docs/LOOM-MICRO-V0.1.md) · [Release](https://github.com/Axis968/Loom-AI-Private/releases/tag/v0.1.0) |
 | **Nérial local 1B et 9B** | Adaptation de LiquidAI et chat Qwen3.5-9B via llama.cpp. Sources Windows, poids à télécharger séparément. | [Installation et utilisation](Nerial-1B/LISEZ-MOI.md) |
 | **Nérial 29,8 M** | Modèle expérimental, poids et tokenizer privés. Code Phase 1 et résultats de recherche distincts. | [État](docs/ETAT-DU-PROJET.md) · [Tests Phase 1](nerial/docs/WINDOWS.md) |
 | **Loom Studio 0.6** | Sources de l'interface Rust/Iced ; pas d'EXE ni de modèle inclus. Le build public ne génère pas de réponses. | [Compiler](loom-studio/BUILD.md) |

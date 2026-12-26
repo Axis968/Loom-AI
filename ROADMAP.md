@@ -12,7 +12,7 @@
 ## Outils disponibles pour les expériences
 
 - **Nérial Phase 1** : trois configurations, tests de sauvegarde/reprise et comparaison hors ligne de tâches. La [CI CPU](.github/workflows/ci.yml) teste Nérial et Micro. Le [manifeste](nerial/checkpoints.json) décrit une initialisation Sanity au pas zéro, pas une release publiée.
-- **Loom Micro** : la [release v0.1.0](https://github.com/Axis968/Loom-AI/releases/tag/v0.1.0) donne accès au prototype historique. Les [mesures GPU](docs/BENCHMARKS.md) comparent son MoE à des références denses ; explorer d’autres accélérateurs reste un travail distinct.
+- **Loom Micro** : la [release v0.1.0](https://github.com/Axis968/Loom-AI-Private/releases/tag/v0.1.0) donne accès au prototype historique. Les [mesures GPU](docs/BENCHMARKS.md) comparent son MoE à des références denses ; explorer d’autres accélérateurs reste un travail distinct.
 - **Avant un entraînement plus grand** : vérifier les droits et la provenance des données, séparer les documents de développement et de test, fixer le budget et comparer une référence dense avant d’adopter un mécanisme plus coûteux.
 
 ## Chantiers envisagés après validation du socle
@@ -27,4 +27,4 @@ Noms et spécialisations sont des orientations de recherche, pas des modèles pu
 
 ## Ambition initiale
 
-Routage par tâche, gestion du budget mémoire sur davantage d’appareils et backends mobiles ou web sont des **pistes**, pas des fonctions garanties. La [vision d’origine](docs/VISION-INITIALE.md) explique le projet ; la [feuille de route historique](https://github.com/Axis968/Loom-AI/blob/b479373bfc0a7a88c4421464e323c515664494a0/ROADMAP.md) conserve les hypothèses initiales. Le code publié est sous [licence MIT](LICENSE).
+Routage par tâche, gestion du budget mémoire sur davantage d’appareils et backends mobiles ou web sont des **pistes**, pas des fonctions garanties. La [vision d’origine](docs/VISION-INITIALE.md) explique le projet ; la [feuille de route historique](https://github.com/Axis968/Loom-AI-Private/blob/b479373bfc0a7a88c4421464e323c515664494a0/ROADMAP.md) conserve les hypothèses initiales. Le code publié est sous [licence MIT](LICENSE).

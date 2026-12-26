@@ -1,6 +1,6 @@
 # Loom Micro v0.1 : guide et résultats historiques
 
-[Retour à Loom AI](../README.md) · [Mesures des 20 et 21 décembre 2026](BENCHMARKS.md) · [Release Micro v0.1.0](https://github.com/Axis968/Loom-AI/releases/tag/v0.1.0)
+[Retour à Loom AI](../README.md) · [Mesures des 20 et 21 décembre 2026](BENCHMARKS.md) · [Release Micro v0.1.0](https://github.com/Axis968/Loom-AI-Private/releases/tag/v0.1.0)
 
 Les commandes ci-dessous partent de la **racine du dépôt**, pas de ce dossier. Pour générer une suite de texte sans réentraîner, passez de l’[installation](#installation) à la section [poids publiés](#poids-publics). Les résultats de ce guide concernent uniquement Micro v0.1.
 
@@ -130,7 +130,7 @@ Détails, protocole et limites dans [docs/BENCHMARKS.md](BENCHMARKS.md).
 ## Tester sans réentraîner (release `v0.1.0`)
 
 Les poids finaux entraînés sont publiés en assets de la release GitHub
-[`v0.1.0`](https://github.com/Axis968/Loom-AI/releases/tag/v0.1.0) :
+[`v0.1.0`](https://github.com/Axis968/Loom-AI-Private/releases/tag/v0.1.0) :
 
 | Asset | Taille | Usage |
 |---|---|---|
