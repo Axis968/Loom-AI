@@ -1,0 +1,5 @@
+Calibrage du réseau
+Paramètres LoRA 806912
+Époque 1 | perte sur les réponses 1.8148 | 1677 jetons
+Époque 2 | perte sur les réponses 1.2844 | 1677 jetons
+nerial-1b.safetensors 1000471296 fcaaeb549d52bdf26bb54c1cecc6294c5f0de771a53aaa281b02d2c73f390083

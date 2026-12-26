@@ -1,0 +1,180 @@
+{
+  "expliquer": [
+    [
+      "Explique le rôle d'une boucle en une phrase.",
+      "répéter des instructions"
+    ],
+    [
+      "Explique un octet et son utilité.",
+      "huit bits et rôle de stockage"
+    ],
+    [
+      "Pourquoi une ombre apparaît-elle ?",
+      "objet opaque qui bloque la lumière"
+    ],
+    [
+      "Décris la photosynthèse en peu de mots.",
+      "lumière, eau, CO2 et matière organique"
+    ],
+    [
+      "Que fait une variable dans un programme ?",
+      "associe un nom à une valeur"
+    ],
+    [
+      "Explique en une phrase ce que stocke une variable.",
+      "nom associé à une valeur"
+    ],
+    [
+      "À quoi sert le clavier de mon ordinateur ?",
+      "saisie de texte ou de commandes"
+    ],
+    [
+      "En programmation, pourquoi utiliser une boucle ?",
+      "répétition des instructions"
+    ],
+    [
+      "Qu’appelle-t-on un pixel sur un écran ?",
+      "point ou élément d’image"
+    ],
+    [
+      "Pourquoi voit-on un éclair avant le tonnerre ?",
+      "lumière plus rapide que le son"
+    ]
+  ],
+  "reformuler": [
+    [
+      "Reformule poliment : Donne-moi la clé.",
+      "demande polie de clé"
+    ],
+    [
+      "Simplifie : Le bus a subi un retard de dix minutes.",
+      "bus et dix minutes de retard"
+    ],
+    [
+      "Reformule : La réunion commence à midi.",
+      "réunion à midi"
+    ],
+    [
+      "Dis autrement : La pluie a interrompu le match.",
+      "pluie et arrêt du match"
+    ],
+    [
+      "Rends plus court : Je ne suis pas en mesure de venir.",
+      "impossibilité de venir"
+    ],
+    [
+      "Sois poli : Ferme la porte.",
+      "demande polie de fermer la porte"
+    ],
+    [
+      "Dis autrement : Mon vélo est en panne.",
+      "vélo qui ne fonctionne plus"
+    ],
+    [
+      "Simplifie : Il est nécessaire de patienter.",
+      "il faut attendre"
+    ],
+    [
+      "Reformule : Le musée ouvre à neuf heures.",
+      "ouverture du musée à 9 h"
+    ],
+    [
+      "Dis plus brièvement : Nous avons pris la décision de partir.",
+      "décision de partir plus brève"
+    ]
+  ],
+  "consigne": [
+    [
+      "Écris uniquement le mot azur.",
+      "azur"
+    ],
+    [
+      "Inverse ces mots : lac vélo.",
+      "vélo lac"
+    ],
+    [
+      "Donne seulement le double de 17.",
+      "34"
+    ],
+    [
+      "Réponds en majuscules : lilas.",
+      "LILAS"
+    ],
+    [
+      "Donne le dernier mot : le bateau coule.",
+      "coule"
+    ],
+    [
+      "Écris seulement le mot corail.",
+      "corail"
+    ],
+    [
+      "Inverse ces deux mots : chat lune.",
+      "lune chat"
+    ],
+    [
+      "Indique uniquement le double de 14.",
+      "28"
+    ],
+    [
+      "Mets ce mot en majuscules : hibou.",
+      "HIBOU"
+    ],
+    [
+      "Recopie le dernier mot de cette phrase : le train roule.",
+      "roule"
+    ]
+  ],
+  "deux_tours": [
+    [
+      "Mon chien se nomme Paco.",
+      "Quel est son nom ?",
+      "Paco"
+    ],
+    [
+      "Je vis à Nantes.",
+      "Dans quelle ville je vis ?",
+      "Nantes"
+    ],
+    [
+      "Retiens mon code : 827.",
+      "Quel code ai-je donné ?",
+      "827"
+    ],
+    [
+      "Mon sac est violet.",
+      "Quelle est sa couleur ?",
+      "violet"
+    ],
+    [
+      "Je préfère le piano au violon.",
+      "Que faut-il me proposer ?",
+      "piano"
+    ],
+    [
+      "Mon lapin se nomme Plume.",
+      "Comment se nomme mon lapin ?",
+      "Plume"
+    ],
+    [
+      "J’habite à Dijon.",
+      "Quelle ville ai-je mentionnée ?",
+      "Dijon"
+    ],
+    [
+      "Mon numéro de dossard est 364.",
+      "Quel est mon numéro ?",
+      "364"
+    ],
+    [
+      "J’ai choisi une écharpe verte.",
+      "De quelle couleur est mon écharpe ?",
+      "verte"
+    ],
+    [
+      "Je choisis le violon plutôt que la flûte.",
+      "Quel instrument ai-je choisi ?",
+      "violon"
+    ]
+  ]
+}

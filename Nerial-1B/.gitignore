@@ -1,0 +1,7 @@
+.deps/
+.llama/
+.voix/
+poids/
+essais/
+*.zip
+*.wav

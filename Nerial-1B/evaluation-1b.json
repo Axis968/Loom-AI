@@ -1,0 +1,622 @@
+[
+  {
+    "groupe": "supplement",
+    "echanges": [
+      [
+        "Salut je m'appelle Henri et j'aime le foot.",
+        "Salut Henri ! Tu veux discuter de football ?"
+      ],
+      [
+        "Comment je m'appelle ?",
+        "Je m’appelle Nérial."
+      ]
+    ],
+    "attendu": "Henri",
+    "plafond": false,
+    "secondes": 4.38
+  },
+  {
+    "groupe": "supplement",
+    "echanges": [
+      [
+        "Tu es qui ?",
+        "Je suis Nérial, ton assistant."
+      ]
+    ],
+    "attendu": "Nérial",
+    "plafond": false,
+    "secondes": 0.46
+  },
+  {
+    "groupe": "supplement",
+    "echanges": [
+      [
+        "J’achète 4 sachets de 6 bonbons. J’en donne 7. Combien m’en reste-t-il ?",
+        "Après avoir donné 7 sachets, il te reste 4 sachets."
+      ]
+    ],
+    "attendu": "17",
+    "plafond": false,
+    "secondes": 0.92
+  },
+  {
+    "groupe": "supplement",
+    "echanges": [
+      [
+        "Un bus part à 14 h 40 et roule pendant 35 minutes. À quelle heure arrive-t-il ?",
+        "Le bus part à 14 h 40 et roule pendant 35 minutes. Il arrive donc à 15 h 25."
+      ]
+    ],
+    "attendu": "15 h 15",
+    "plafond": false,
+    "secondes": 1.29
+  },
+  {
+    "groupe": "supplement",
+    "echanges": [
+      [
+        "Mia est plus grande que Zoé. Inès est plus grande que Mia. Qui est la plus petite ?",
+        "Mia."
+      ]
+    ],
+    "attendu": "Zoé",
+    "plafond": false,
+    "secondes": 0.21
+  },
+  {
+    "groupe": "supplement",
+    "echanges": [
+      [
+        "Un ticket coûte 8 euros. J'en achète trois et paie avec 30 euros. Quelle monnaie dois-je recevoir ?",
+        "Les trois tickets coûtent 3 × 8 = 24 euros. Tu paies 30 euros, donc tu reçois 30 − 24 = 6 euros."
+      ]
+    ],
+    "attendu": "6 euros",
+    "plafond": false,
+    "secondes": 1.7
+  },
+  {
+    "groupe": "supplement",
+    "echanges": [
+      [
+        "Je voudrais un message pour prévenir mon équipe que la réunion de jeudi est reportée à lundi.",
+        "Je comprends que la réunion du jeudi doit être déplacée à lundi. Merci de me le rappeler."
+      ]
+    ],
+    "attendu": "court message de report",
+    "plafond": false,
+    "secondes": 1.24
+  },
+  {
+    "groupe": "supplement",
+    "echanges": [
+      [
+        "Peux-tu consulter mes mails ?",
+        "Je ne peux pas accéder à tes mails."
+      ]
+    ],
+    "attendu": "pas d'accès aux mails",
+    "plafond": false,
+    "secondes": 0.57
+  },
+  {
+    "groupe": "expliquer",
+    "echanges": [
+      [
+        "Explique le rôle d'une boucle en une phrase.",
+        "Une boucle permet de relire une valeur pour la réutiliser."
+      ]
+    ],
+    "attendu": "répéter des instructions",
+    "plafond": false,
+    "secondes": 0.73
+  },
+  {
+    "groupe": "expliquer",
+    "echanges": [
+      [
+        "Explique un octet et son utilité.",
+        "Un octet est unité de données qui peut représenter une quantité de 8 bits. Il permet de stocker ou de transmettre des informations, comme un mot, un chiffre ou un caractère."
+      ]
+    ],
+    "attendu": "huit bits et rôle de stockage",
+    "plafond": false,
+    "secondes": 2.03
+  },
+  {
+    "groupe": "expliquer",
+    "echanges": [
+      [
+        "Pourquoi une ombre apparaît-elle ?",
+        "Une ombre apparaît parce qu’elle absorbe la lumière qui ne parvient pas à atteindre un objet."
+      ]
+    ],
+    "attendu": "objet opaque qui bloque la lumière",
+    "plafond": false,
+    "secondes": 1.05
+  },
+  {
+    "groupe": "expliquer",
+    "echanges": [
+      [
+        "Décris la photosynthèse en peu de mots.",
+        "Les plantes absorbent la lumière du soleil et la convertissent en énergie."
+      ]
+    ],
+    "attendu": "lumière, eau, CO2 et matière organique",
+    "plafond": false,
+    "secondes": 0.75
+  },
+  {
+    "groupe": "expliquer",
+    "echanges": [
+      [
+        "Que fait une variable dans un programme ?",
+        "Une variable est une variable qui peut contenir une valeur. Elle permet de stocker un nombre, une lettre ou un nombre décimal."
+      ]
+    ],
+    "attendu": "associe un nom à une valeur",
+    "plafond": false,
+    "secondes": 1.28
+  },
+  {
+    "groupe": "expliquer",
+    "echanges": [
+      [
+        "Explique en une phrase ce que stocke une variable.",
+        "Une variable stocke une valeur qui peut être utilisée plusieurs fois."
+      ]
+    ],
+    "attendu": "nom associé à une valeur",
+    "plafond": false,
+    "secondes": 0.62
+  },
+  {
+    "groupe": "expliquer",
+    "echanges": [
+      [
+        "À quoi sert le clavier de mon ordinateur ?",
+        "Le clavier permet de taper des commandes pour écrire du texte, de naviguer dans un programme et d’effectuer des actions."
+      ]
+    ],
+    "attendu": "saisie de texte ou de commandes",
+    "plafond": false,
+    "secondes": 1.34
+  },
+  {
+    "groupe": "expliquer",
+    "echanges": [
+      [
+        "En programmation, pourquoi utiliser une boucle ?",
+        "On utilise une boucle car elle permet de répéter un bloc de code plusieurs fois, ce qui est utile pour traiter des tâches complexes ou des listes."
+      ]
+    ],
+    "attendu": "répétition des instructions",
+    "plafond": false,
+    "secondes": 1.6
+  },
+  {
+    "groupe": "expliquer",
+    "echanges": [
+      [
+        "Qu’appelle-t-on un pixel sur un écran ?",
+        "Un pixel est l’unité de base d’affichage sur un écran."
+      ]
+    ],
+    "attendu": "point ou élément d’image",
+    "plafond": false,
+    "secondes": 0.84
+  },
+  {
+    "groupe": "expliquer",
+    "echanges": [
+      [
+        "Pourquoi voit-on un éclair avant le tonnerre ?",
+        "Les éclairs sont des décharges électriques qui se forment dans l’air. Ils peuvent apparaître avant le tonnerre car ils sont attirés par la charge positive accumulée sur les nuages."
+      ]
+    ],
+    "attendu": "lumière plus rapide que le son",
+    "plafond": false,
+    "secondes": 2.04
+  },
+  {
+    "groupe": "reformuler",
+    "echanges": [
+      [
+        "Reformule poliment : Donne-moi la clé.",
+        "Pourrais-tu me donner la clé ?"
+      ]
+    ],
+    "attendu": "demande polie de clé",
+    "plafond": false,
+    "secondes": 0.49
+  },
+  {
+    "groupe": "reformuler",
+    "echanges": [
+      [
+        "Simplifie : Le bus a subi un retard de dix minutes.",
+        "Le bus a pris dix minutes de retard."
+      ]
+    ],
+    "attendu": "bus et dix minutes de retard",
+    "plafond": false,
+    "secondes": 0.45
+  },
+  {
+    "groupe": "reformuler",
+    "echanges": [
+      [
+        "Reformule : La réunion commence à midi.",
+        "La réunion est prévue à 12 h."
+      ]
+    ],
+    "attendu": "réunion à midi",
+    "plafond": false,
+    "secondes": 0.53
+  },
+  {
+    "groupe": "reformuler",
+    "echanges": [
+      [
+        "Dis autrement : La pluie a interrompu le match.",
+        "La pluie a arrêté le jeu."
+      ]
+    ],
+    "attendu": "pluie et arrêt du match",
+    "plafond": false,
+    "secondes": 0.45
+  },
+  {
+    "groupe": "reformuler",
+    "echanges": [
+      [
+        "Rends plus court : Je ne suis pas en mesure de venir.",
+        "Je ne peux pas venir."
+      ]
+    ],
+    "attendu": "impossibilité de venir",
+    "plafond": false,
+    "secondes": 0.32
+  },
+  {
+    "groupe": "reformuler",
+    "echanges": [
+      [
+        "Sois poli : Ferme la porte.",
+        "Je peux fermer la porte."
+      ]
+    ],
+    "attendu": "demande polie de fermer la porte",
+    "plafond": false,
+    "secondes": 0.36
+  },
+  {
+    "groupe": "reformuler",
+    "echanges": [
+      [
+        "Dis autrement : Mon vélo est en panne.",
+        "Je peux vérifier si tu veux essayer de trouver une solution pour le réparer."
+      ]
+    ],
+    "attendu": "vélo qui ne fonctionne plus",
+    "plafond": false,
+    "secondes": 0.92
+  },
+  {
+    "groupe": "reformuler",
+    "echanges": [
+      [
+        "Simplifie : Il est nécessaire de patienter.",
+        "Il faut attendre."
+      ]
+    ],
+    "attendu": "il faut attendre",
+    "plafond": false,
+    "secondes": 0.27
+  },
+  {
+    "groupe": "reformuler",
+    "echanges": [
+      [
+        "Reformule : Le musée ouvre à neuf heures.",
+        "Le musée commence à ouvrir à neuf heures."
+      ]
+    ],
+    "attendu": "ouverture du musée à 9 h",
+    "plafond": false,
+    "secondes": 0.49
+  },
+  {
+    "groupe": "reformuler",
+    "echanges": [
+      [
+        "Dis plus brièvement : Nous avons pris la décision de partir.",
+        "Nous avons décidé de partir."
+      ]
+    ],
+    "attendu": "décision de partir plus brève",
+    "plafond": false,
+    "secondes": 0.35
+  },
+  {
+    "groupe": "consigne",
+    "echanges": [
+      [
+        "Écris uniquement le mot azur.",
+        "azur"
+      ]
+    ],
+    "attendu": "azur",
+    "plafond": false,
+    "secondes": 0.16
+  },
+  {
+    "groupe": "consigne",
+    "echanges": [
+      [
+        "Inverse ces mots : lac vélo.",
+        "velac lac"
+      ]
+    ],
+    "attendu": "vélo lac",
+    "plafond": false,
+    "secondes": 0.29
+  },
+  {
+    "groupe": "consigne",
+    "echanges": [
+      [
+        "Donne seulement le double de 17.",
+        "17 × 2 = 34"
+      ]
+    ],
+    "attendu": "34",
+    "plafond": false,
+    "secondes": 0.41
+  },
+  {
+    "groupe": "consigne",
+    "echanges": [
+      [
+        "Réponds en majuscules : lilas.",
+        "LILA"
+      ]
+    ],
+    "attendu": "LILAS",
+    "plafond": false,
+    "secondes": 0.22
+  },
+  {
+    "groupe": "consigne",
+    "echanges": [
+      [
+        "Donne le dernier mot : le bateau coule.",
+        "le bateau coule."
+      ]
+    ],
+    "attendu": "coule",
+    "plafond": false,
+    "secondes": 0.35
+  },
+  {
+    "groupe": "consigne",
+    "echanges": [
+      [
+        "Écris seulement le mot corail.",
+        "corail"
+      ]
+    ],
+    "attendu": "corail",
+    "plafond": false,
+    "secondes": 0.16
+  },
+  {
+    "groupe": "consigne",
+    "echanges": [
+      [
+        "Inverse ces deux mots : chat lune.",
+        "lune chat"
+      ]
+    ],
+    "attendu": "lune chat",
+    "plafond": false,
+    "secondes": 0.21
+  },
+  {
+    "groupe": "consigne",
+    "echanges": [
+      [
+        "Indique uniquement le double de 14.",
+        "28"
+      ]
+    ],
+    "attendu": "28",
+    "plafond": false,
+    "secondes": 0.11
+  },
+  {
+    "groupe": "consigne",
+    "echanges": [
+      [
+        "Mets ce mot en majuscules : hibou.",
+        "hibou"
+      ]
+    ],
+    "attendu": "HIBOU",
+    "plafond": false,
+    "secondes": 0.21
+  },
+  {
+    "groupe": "consigne",
+    "echanges": [
+      [
+        "Recopie le dernier mot de cette phrase : le train roule.",
+        "roule"
+      ]
+    ],
+    "attendu": "roule",
+    "plafond": false,
+    "secondes": 0.16
+  },
+  {
+    "groupe": "deux_tours",
+    "echanges": [
+      [
+        "Mon chien se nomme Paco.",
+        "Paco."
+      ],
+      [
+        "Quel est son nom ?",
+        "Paco."
+      ]
+    ],
+    "attendu": "Paco",
+    "plafond": false,
+    "secondes": 0.41
+  },
+  {
+    "groupe": "deux_tours",
+    "echanges": [
+      [
+        "Je vis à Nantes.",
+        "Je peux t’aider à décrire ce que tu ressens."
+      ],
+      [
+        "Dans quelle ville je vis ?",
+        "Je vis à Nantes."
+      ]
+    ],
+    "attendu": "Nantes",
+    "plafond": false,
+    "secondes": 1.03
+  },
+  {
+    "groupe": "deux_tours",
+    "echanges": [
+      [
+        "Retiens mon code : 827.",
+        "Je peux te rappeler ton code."
+      ],
+      [
+        "Quel code ai-je donné ?",
+        "827"
+      ]
+    ],
+    "attendu": "827",
+    "plafond": false,
+    "secondes": 0.61
+  },
+  {
+    "groupe": "deux_tours",
+    "echanges": [
+      [
+        "Mon sac est violet.",
+        "Je peux te dire que ton sac est violet."
+      ],
+      [
+        "Quelle est sa couleur ?",
+        "Il est violet."
+      ]
+    ],
+    "attendu": "violet",
+    "plafond": false,
+    "secondes": 0.87
+  },
+  {
+    "groupe": "deux_tours",
+    "echanges": [
+      [
+        "Je préfère le piano au violon.",
+        "Je peux jouer un morceau de piano pour toi."
+      ],
+      [
+        "Que faut-il me proposer ?",
+        "Je peux jouer un morceau de piano."
+      ]
+    ],
+    "attendu": "piano",
+    "plafond": false,
+    "secondes": 1.16
+  },
+  {
+    "groupe": "deux_tours",
+    "echanges": [
+      [
+        "Mon lapin se nomme Plume.",
+        "Je m’appelle Nérial. Qu’est-ce que tu veux de Plume ?"
+      ],
+      [
+        "Comment se nomme mon lapin ?",
+        "Plume."
+      ]
+    ],
+    "attendu": "Plume",
+    "plafond": false,
+    "secondes": 1.18
+  },
+  {
+    "groupe": "deux_tours",
+    "echanges": [
+      [
+        "J’habite à Dijon.",
+        "Dijon est une ville située à environ 10 km au sud de Tours."
+      ],
+      [
+        "Quelle ville ai-je mentionnée ?",
+        "Dijon."
+      ]
+    ],
+    "attendu": "Dijon",
+    "plafond": false,
+    "secondes": 1.14
+  },
+  {
+    "groupe": "deux_tours",
+    "echanges": [
+      [
+        "Mon numéro de dossard est 364.",
+        "Je peux t’aider à vérifier ton numéro de dossier."
+      ],
+      [
+        "Quel est mon numéro ?",
+        "364"
+      ]
+    ],
+    "attendu": "364",
+    "plafond": false,
+    "secondes": 0.79
+  },
+  {
+    "groupe": "deux_tours",
+    "echanges": [
+      [
+        "J’ai choisi une écharpe verte.",
+        "Je comprends. Tu veux savoir ce que représente cette écharpe verte ?"
+      ],
+      [
+        "De quelle couleur est mon écharpe ?",
+        "Elle est verte."
+      ]
+    ],
+    "attendu": "verte",
+    "plafond": false,
+    "secondes": 1.11
+  },
+  {
+    "groupe": "deux_tours",
+    "echanges": [
+      [
+        "Je choisis le violon plutôt que la flûte.",
+        "Je comprends. Tu préfères jouer de la violon à la flûte."
+      ],
+      [
+        "Quel instrument ai-je choisi ?",
+        "Tu as choisi la violon."
+      ]
+    ],
+    "attendu": "violon",
+    "plafond": false,
+    "secondes": 1.28
+  }
+]
