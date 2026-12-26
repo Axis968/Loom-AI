@@ -40,6 +40,10 @@ Le dossier `.llama` contient [llama.cpp b13721 pour Windows x64 Vulkan](https://
 
 Le 9B a mieux réussi certains essais de dialogue et de calcul, mais ses réponses varient selon le contexte. Rien dans ces essais ne démontre une équivalence avec GPT-4o.
 
+## Console 9B Opti V4
+
+Les [lanceurs expérimentaux Opti V4](../LISEZ-MOI-NERIAL-9B-OPTI.md) sont indépendants du lanceur historique. Ils réutilisent les mêmes poids et le même moteur de base. Deux modes optionnels sont disponibles : automatique/Vulkan et CPU. Les résultats sont propres au [banc Windows](../docs/benchmarks/2026-12-26-nerial-9b-opti-v4.md) ; aucun gain général ni absence de régression de qualité n’est démontré. Loom Studio conserve son lanceur et son interface actuels.
+
 ## Construction du modèle 1B
 
 La version r3 de 29 794 176 paramètres est conservée séparément dans le dossier Nérial-29M. La version 1B reprend son code de décodeur PyTorch sous licence MIT, adapté aux blocs hybrides. Ses poids initiaux proviennent de [LiquidAI LFM2.5-1.2B-Instruct](https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct/tree/b9d816ab510f9a28dca37cb182e9da8b0226e13c), indépendamment des poids r3. Voir [la licence LFM](LICENSE-LFM), [la fiche d’origine](https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct) et [la licence Loom AI](LICENSE-Loom-AI.txt).

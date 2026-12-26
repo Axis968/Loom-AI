@@ -77,3 +77,8 @@ pilot/outputs/
 # Les deux seules données JSONL publiques de la démo documentaire
 !demo-documents/exemples/questions_publiques.jsonl
 !demo-documents/exemples/sorties_factices.jsonl
+
+# Nerial 9B — téléchargements, mesures locales et installations expérimentales
+/Nerial-1B/poids/
+/Nerial-1B/.llama/
+/Opti9B-*/

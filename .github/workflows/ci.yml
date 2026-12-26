@@ -52,3 +52,22 @@ jobs:
         run: python demo-documents/banc/test_banc.py
       - name: Test local result contract
         run: python -m unittest discover -s pilot/tests -v
+
+  nerial-9b-opti:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test optional 9B console without external weights
+        working-directory: Nerial-1B
+        run: python -B -m unittest -v test_opt9b_sibling.py
+      - name: Run synthetic benchmark parser self-tests
+        run: |
+          for script in Nerial-1B/benchmarks/opt9b-*.py; do
+            python -B "$script" --selftest
+          done
