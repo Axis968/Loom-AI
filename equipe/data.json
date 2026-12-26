@@ -1,0 +1,240 @@
+{
+ "tasks": [
+  {
+   "id": "dev-familles",
+   "title": "Compléter le corpus DEV",
+   "details": "Il manque 6 réponses et 8 familles de dialogue pour atteindre le seuil de 20 et 20.",
+   "area": "Données",
+   "priority": "Haute",
+   "status": "todo",
+   "owner": "",
+   "due": "",
+   "at": 0
+  },
+  {
+   "id": "dev-multitour",
+   "title": "Écrire un vrai dialogue DEV à plusieurs tours",
+   "details": "Aucun n’est qualifié pour l’instant. Il en faut au moins un avant un nouvel essai.",
+   "area": "Données",
+   "priority": "Haute",
+   "status": "todo",
+   "owner": "",
+   "due": "",
+   "at": 0
+  },
+  {
+   "id": "sync-develop",
+   "title": "Remettre develop au niveau de main",
+   "details": "develop s’arrête au 22 décembre. Le guide demande pourtant de partir de cette branche.",
+   "area": "Autre",
+   "priority": "Haute",
+   "status": "todo",
+   "owner": "",
+   "due": "",
+   "at": 0
+  },
+  {
+   "id": "lora-1b",
+   "title": "Tester un LoRA sur Nérial 1B",
+   "details": "Proposition à valider en équipe. Comparer avec evaluation-1b.json avant et après.",
+   "area": "Modèle",
+   "priority": "Moyenne",
+   "status": "todo",
+   "owner": "",
+   "due": "",
+   "at": 0
+  },
+  {
+   "id": "studio-test",
+   "title": "Test d’intégration de Loom Studio",
+   "details": "Couvrir le choix du modèle, le streaming et les erreurs explicites, sans repli silencieux.",
+   "area": "Studio",
+   "priority": "Moyenne",
+   "status": "todo",
+   "owner": "",
+   "due": "",
+   "at": 0
+  },
+  {
+   "id": "cpu-windows",
+   "title": "Reproduire les mesures Opti24 sous Windows",
+   "details": "Même charge que sous Linux. Mesurer la RAM, le temps CPU et la VRAM séparément.",
+   "area": "Moteur",
+   "priority": "Moyenne",
+   "status": "todo",
+   "owner": "",
+   "due": "",
+   "at": 0
+  },
+  {
+   "id": "tuiles16-div",
+   "title": "Expliquer les 2 divergences de Tuiles16",
+   "details": "2 générations sur 648 diffèrent de la référence FP32.",
+   "area": "Moteur",
+   "priority": "Moyenne",
+   "status": "todo",
+   "owner": "",
+   "due": "",
+   "at": 0
+  },
+  {
+   "id": "pdf-citations",
+   "title": "Fiabiliser les citations du pilote PDF",
+   "details": "Vérifier les pages citées. Seuil : 17/20 réponses exactes et aucune fausse citation.",
+   "area": "Pilote PDF",
+   "priority": "Moyenne",
+   "status": "todo",
+   "owner": "",
+   "due": "",
+   "at": 0
+  },
+  {
+   "id": "fait-train3",
+   "title": "Ajouter Loom Train 3.0",
+   "details": "",
+   "area": "Studio",
+   "priority": "Moyenne",
+   "status": "done",
+   "owner": "",
+   "due": "",
+   "at": 0
+  },
+  {
+   "id": "fait-9b",
+   "title": "Connecter Nérial 9B à Loom Studio portable",
+   "details": "",
+   "area": "Studio",
+   "priority": "Moyenne",
+   "status": "done",
+   "owner": "",
+   "due": "",
+   "at": 0
+  },
+  {
+   "id": "fait-1b",
+   "title": "Ajouter le chat local Nérial 1B",
+   "details": "",
+   "area": "Modèle",
+   "priority": "Moyenne",
+   "status": "done",
+   "owner": "",
+   "due": "",
+   "at": 0
+  }
+ ],
+ "news": [
+  {
+   "id": "train3",
+   "date": "2026-12-26",
+   "kind": "Version",
+   "title": "Nérial 9B arrive dans Loom Studio, avec Loom Train 3.0",
+   "body": "Studio portable propose un profil conversation et un profil code. Loom Train 3.0 entraîne le sélecteur d’exemples, les poids du 9B restent fixes.",
+   "url": "https://github.com/Loom-Inc/Loom-AI/commit/43b8c82",
+   "author": "",
+   "pinned": false,
+   "at": 6
+  },
+  {
+   "id": "chat1b",
+   "date": "2026-12-26",
+   "kind": "Version",
+   "title": "Le chat local Nérial 1B et le moteur 9B sont dans le dépôt",
+   "body": "Les sources Windows sont publiées. Les poids se téléchargent à part.",
+   "url": "https://github.com/Loom-Inc/Loom-AI/commit/611594b",
+   "author": "",
+   "pinned": false,
+   "at": 5
+  },
+  {
+   "id": "rawr3",
+   "date": "2026-12-24",
+   "kind": "Résultat",
+   "title": "L’essai de prose RAW r3 n’est pas retenu",
+   "body": "La loss de prose baisse de 4,3 % après 80 étapes, mais le dialogue reste à 0/6.",
+   "url": "https://github.com/Loom-Inc/Loom-AI/commit/3c1ca36",
+   "author": "",
+   "pinned": false,
+   "at": 4
+  },
+  {
+   "id": "natif",
+   "date": "2026-12-24",
+   "kind": "Résultat",
+   "title": "Tuiles16 natif : +94 % de débit, 37 % de RAM en moins",
+   "body": "Mesuré sous Linux sur six réponses. 2 générations sur 648 divergent, donc la référence FP32 est conservée.",
+   "url": "https://github.com/Loom-Inc/Loom-AI/commit/6e77e7c",
+   "author": "",
+   "pinned": false,
+   "at": 3
+  },
+  {
+   "id": "bilan",
+   "date": "2026-12-23",
+   "kind": "Résultat",
+   "title": "Premier bilan public de Nérial 29,8 M",
+   "body": "RAW r3, RAW r4 et Dialogue r3 obtiennent chacun 0/40 sur le même panel de conversation.",
+   "url": "https://github.com/Loom-Inc/Loom-AI/commit/a72db90",
+   "author": "",
+   "pinned": false,
+   "at": 2
+  },
+  {
+   "id": "micro",
+   "date": "2026-12-21",
+   "kind": "Version",
+   "title": "Loom Micro v0.1 est publié",
+   "body": "Prototype MoE de 73,44 M de paramètres, avec 2 experts actifs sur 8. Le code et les poids sont publics.",
+   "url": "https://github.com/Loom-Inc/Loom-AI/commit/592d101",
+   "author": "",
+   "pinned": false,
+   "at": 1
+  }
+ ],
+ "goals": [
+  {
+   "id": "dialogue",
+   "order": 1,
+   "title": "Réponses réussies en dialogue, Nérial 29,8 M",
+   "value": 0,
+   "target": 26,
+   "note": "Sur un panel de 32.",
+   "at": 0
+  },
+  {
+   "id": "dev-rep",
+   "order": 2,
+   "title": "Réponses DEV qualifiées",
+   "value": 14,
+   "target": 20,
+   "note": "Requis avant un nouvel essai.",
+   "at": 0
+  },
+  {
+   "id": "dev-fam",
+   "order": 3,
+   "title": "Familles DEV indépendantes",
+   "value": 12,
+   "target": 20,
+   "note": "Requis avant un nouvel essai.",
+   "at": 0
+  },
+  {
+   "id": "dev-mt",
+   "order": 4,
+   "title": "Dialogues DEV à plusieurs tours",
+   "value": 0,
+   "target": 1,
+   "note": "Requis avant un nouvel essai.",
+   "at": 0
+  },
+  {
+   "id": "train-rep",
+   "order": 5,
+   "title": "Réponses TRAIN distinctes",
+   "value": 63,
+   "target": 50,
+   "note": "Seuil minimal du projet.",
+   "at": 0
+  }
+ ]
+}
