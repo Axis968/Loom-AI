@@ -1,8 +1,8 @@
 # Loom Micro v0.1 : guide et résultats historiques
 
-[Retour à Loom AI](../README.md) · [Mesures des 20 et 21 décembre 2026](BENCHMARKS.md) · [Release Micro v0.1.0](https://github.com/Axis968/Loom-AI-Private/releases/tag/v0.1.0)
+[Retour à Loom AI](../README.md) · [Mesures des 20 et 21 décembre 2026](BENCHMARKS.md) · [Release Micro v0.1.0](https://github.com/Loom-Inc/Loom-AI/releases/tag/v0.1.0)
 
-Les commandes ci-dessous partent de la **racine du dépôt**, pas de ce dossier. Pour générer une suite de texte sans réentraîner, passez de l’[installation](#installation) à la section [poids publiés](#poids-publics). Les résultats de ce guide concernent uniquement Micro v0.1.
+Les commandes ci-dessous partent de la **racine du dépôt**, pas de ce dossier. Pour générer une suite de texte sans réentraîner, passez de l’[installation](#installation) à la section [poids historiques à accès autorisé](#poids-publics). Les résultats de ce guide concernent uniquement Micro v0.1.
 
 Loom Micro v0.1 est une architecture neuronale modulaire et adaptative pensée pour
 l'efficacité matérielle et la portabilité : un Transformer décodeur à
@@ -129,8 +129,7 @@ Détails, protocole et limites dans [docs/BENCHMARKS.md](BENCHMARKS.md).
 
 ## Tester sans réentraîner (release `v0.1.0`)
 
-Les poids finaux entraînés sont publiés en assets de la release GitHub
-[`v0.1.0`](https://github.com/Axis968/Loom-AI-Private/releases/tag/v0.1.0) :
+La release GitHub [`v0.1.0`](https://github.com/Loom-Inc/Loom-AI/releases/tag/v0.1.0) ne comporte plus d’assets de poids. Les trois fichiers historiques ont été transférés dans [Loom Models](https://github.com/Loom-Inc/Loom-Models/tree/main/models/loom-micro/v0.1.0), dépôt privé : un accès autorisé est nécessaire. Les archives de code source n’incluent ni les poids ni le tokenizer.
 
 | Asset | Taille | Usage |
 |---|---|---|
@@ -139,8 +138,8 @@ Les poids finaux entraînés sont publiés en assets de la release GitHub
 | `tokenizer.json` | 265 724 octets | Tokenizer BPE seul |
 
 ```powershell
-# Après avoir cloné le dépôt et installé les dépendances (section Installation)
-# Option A — store int4 (petit téléchargement, streaming depuis le disque)
+# Après installation et récupération autorisée des fichiers de Loom Models
+# Option A — store int4 (streaming depuis le disque)
 Expand-Archive loom-micro-v0.1-int4-store.zip -DestinationPath loom_v01_int4
 .venv\Scripts\python.exe scripts\generate.py --store loom_v01_int4\store --tokenizer loom_v01_int4\tokenizer.json --prompt "Le petit chat" --max-new-tokens 64
 

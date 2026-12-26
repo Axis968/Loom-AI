@@ -69,4 +69,4 @@ Create feature branches and submit pull requests. Avoid direct commits to `main`
 
 The repository code is now published under the [MIT License](../LICENSE). The code license does not grant redistribution rights for private checkpoints, tokenizers, third-party data or dependencies.
 
-Maintained in [Axis968/Loom-AI](https://github.com/Axis968/Loom-AI-Private).
+Maintained in [Loom-Inc/Loom-AI](https://github.com/Loom-Inc/Loom-AI).

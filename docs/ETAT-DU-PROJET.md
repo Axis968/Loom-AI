@@ -1,6 +1,14 @@
 # Loom AI : état du projet
 
-**Mise à jour : 24 décembre 2026 (heure de Paris).** Les tests de conversation, les mesures du moteur et les essais documentaires répondent à trois questions différentes. Les chiffres ci-dessous ne forment pas un score global.
+**Mise à jour : 26 décembre 2026 (heure de Paris).** Les tests de conversation, les mesures du moteur et les essais documentaires répondent à trois questions différentes. Les chiffres ci-dessous ne forment pas un score global.
+
+## Nérial local 9B : état de l’exécution
+
+Le 9B local utilise un modèle de base tiers Qwen3.5-9B et llama.cpp, distinct du modèle de recherche Nérial 29,8 M et de l’adaptation 1B. [Rapport public Opti V4](benchmarks/2026-12-26-nerial-9b-opti-v4.md).
+
+### Suivi interne — 26 décembre 2026
+
+V4 demeure la dernière console 9B publique, facultative et distincte de Studio. À poids et contexte inchangés, les essais internes Windows ont montré des débits GPU très variables sur les exécutions exploratoires (moins de 1 à environ 35 jetons/s). Des passages rapides existent aussi avec la référence : aucun nouveau profil GPU n'est validé. Un prototype privé a réussi 25 tests simulés et un test réel de démarrage avec sélection du CPU après un contrôle GPU insuffisant ; cela ne valide pas toute la qualité ni la stabilité à long terme. Les évaluations complémentaires de qualité sont en cours. Aucun objectif global de −90 % de mémoire ou de +90 % de performance de bout en bout n'est démontré ; l'énergie n'a pas été mesurée. Aucun nouvel entraînement des poids ni gain d'intelligence 9B n'est annoncé. Le modèle 29,8 M de Loom AI est un chantier distinct. Le code existant reste accessible sous ses licences actuelles ; les nouveaux développements et poids restent privés.
 
 ## Candidat Nérial
 
