@@ -1,0 +1,202 @@
+[
+  {
+    "titre": "Python",
+    "demandes": [
+      "python py def listes dictionnaires",
+      "pytest python test unitaire fixtures",
+      "python asyncio await coroutines tâches",
+      "python lire fichier json pathlib"
+    ],
+    "exemple": "Utilise les context managers pour les ressources et évite les valeurs mutables par défaut.\nfrom pathlib import Path\nimport json\n\ndef lire(path: Path) -> dict:\n    data = json.loads(path.read_text(encoding='utf-8'))\n    if not isinstance(data, dict):\n        raise ValueError('Objet JSON attendu')\n    return data"
+  },
+  {
+    "titre": "JavaScript",
+    "demandes": [
+      "javascript js fonction navigateur DOM",
+      "javascript fetch promise async await erreur",
+      "node js module npm javascript",
+      "javascript tableau map filter objets"
+    ],
+    "exemple": "async function charger(url, signal) {\n  const res = await fetch(url, { signal });\n  if (!res.ok) throw new Error(`HTTP ${res.status}`);\n  return res.json();\n}\nDans le navigateur, utilise textContent pour les données non fiables."
+  },
+  {
+    "titre": "TypeScript",
+    "demandes": [
+      "typescript ts interface type générique",
+      "typescript react tsx hook composant",
+      "typage typescript union discriminée",
+      "typescript unknown validation types"
+    ],
+    "exemple": "type Result<T> = {ok: true; value: T} | {ok: false; error: string};\nfunction isText(x: unknown): x is string { return typeof x === 'string'; }\nValide les données externes à l'exécution."
+  },
+  {
+    "titre": "Luau",
+    "demandes": [
+      "roblox studio luau script serveur",
+      "roblox localscript remoteevent client joueur",
+      "luau roblox datastore inventaire",
+      "roblox jeu lua part humanoid"
+    ],
+    "exemple": "Dans Roblox, sépare LocalScript et Script. Le serveur contrôle les récompenses, permissions et fréquences. Exemple serveur sous une Part ancrée avec ProximityPrompt :\nlocal prompt = script.Parent:WaitForChild('ProximityPrompt')\nprompt.Triggered:Connect(function(player)\n    local root = player.Character and player.Character:FindFirstChild('HumanoidRootPart')\n    if not root or (root.Position - script.Parent.Position).Magnitude > prompt.MaxActivationDistance then return end\n    print(player.UserId)\nend)"
+  },
+  {
+    "titre": "Rust",
+    "demandes": [
+      "rust cargo crate borrow checker",
+      "rust ownership lifetime emprunt mutable",
+      "rust result option fn struct",
+      "rust trait iterator vec"
+    ],
+    "exemple": "fn first_even(xs: &[i32]) -> Option<i32> {\n    xs.iter().copied().find(|x| x % 2 == 0)\n}\nPréfère les emprunts aux copies inutiles et propage les erreurs avec ?."
+  },
+  {
+    "titre": "C++",
+    "demandes": [
+      "c++ cpp std vector",
+      "c++ pointeurs mémoire allocation",
+      "c++ cmake template compilation",
+      "c++ classe constructeur destructeur"
+    ],
+    "exemple": "Utilise RAII et précise le standard requis. C++17 :\n#include <algorithm>\n#include <optional>\n#include <vector>\nstd::optional<int> maximum(const std::vector<int>& xs) {\n    if (xs.empty()) return std::nullopt;\n    return *std::max_element(xs.begin(), xs.end());\n}"
+  },
+  {
+    "titre": "C",
+    "demandes": [
+      "langage c malloc free pointeur",
+      "c gcc tableau chaine caractères",
+      "c stdio printf fonction mémoire",
+      "c struct buffer sizeof"
+    ],
+    "exemple": "En C, vérifie les tailles et les retours d'allocation.\n#include <stdint.h>\n#include <stdlib.h>\nint *zeros(size_t n) {\n    if (!n || n > SIZE_MAX / sizeof(int)) return NULL;\n    return calloc(n, sizeof(int));\n}"
+  },
+  {
+    "titre": "C#",
+    "demandes": [
+      "c# dotnet asp.net async task",
+      "c# unity monobehaviour script",
+      "c# linq liste string",
+      "c# csharp exception classe"
+    ],
+    "exemple": "Adapte les API au runtime Unity ou .NET demandé.\nusing System.Collections.Generic;\nusing System.Linq;\npublic static class Stats {\n    public static int[] Uniques(IEnumerable<int> xs) => xs.Distinct().ToArray();\n}"
+  },
+  {
+    "titre": "Java",
+    "demandes": [
+      "java jdk classe méthode",
+      "java spring boot gradle maven",
+      "java arraylist collections stream",
+      "java interface public static"
+    ],
+    "exemple": "Java 17 :\nimport java.util.List;\nclass Filtre {\n    static List<Integer> positifs(List<Integer> xs) {\n        return xs.stream().filter(x -> x > 0).toList();\n    }\n}\nPour les ressources, préfère try-with-resources."
+  },
+  {
+    "titre": "Go",
+    "demandes": [
+      "golang go goroutine channel",
+      "go func package main",
+      "go serveur http context",
+      "go slice map erreur"
+    ],
+    "exemple": "En Go, propage l'erreur avec contexte, sans perdre sa cause.\nimport (\"fmt\"; \"os\")\nfunc lire(path string) ([]byte, error) {\n    data, err := os.ReadFile(path)\n    if err != nil { return nil, fmt.Errorf(\"lecture %s: %w\", path, err) }\n    return data, nil\n}"
+  },
+  {
+    "titre": "SQL",
+    "demandes": [
+      "sql requête jointure table",
+      "sql postgres group by total",
+      "sql sqlite select mysql",
+      "sql classement partition doublons"
+    ],
+    "exemple": "Adapte le dialecte. Pour garder les parents sans enfant, filtre la table de droite dans ON.\nSELECT p.id, COUNT(e.id) AS total\nFROM parents AS p LEFT JOIN enfants AS e ON e.parent_id = p.id\nGROUP BY p.id;\nPrécise le tri si l'ordre compte."
+  },
+  {
+    "titre": "HTML/CSS",
+    "demandes": [
+      "html css page responsive",
+      "css grid flexbox mobile",
+      "html formulaire site web accessible",
+      "css style bouton animation"
+    ],
+    "exemple": "Utilise des éléments sémantiques et un focus clavier visible.\n.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; }\nbutton:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }"
+  },
+  {
+    "titre": "Bash",
+    "demandes": [
+      "bash shell linux script",
+      "bash fichier dossier terminal",
+      "bash boucle commande pipe",
+      "bash sh variable chemin"
+    ],
+    "exemple": "Bash : protège les chemins, y compris les espaces et retours à la ligne.\nwhile IFS= read -r -d '' path; do\n  printf '%s\\n' \"$path\"\ndone < <(find . -type f -print0)"
+  },
+  {
+    "titre": "PowerShell",
+    "demandes": [
+      "powershell windows ps1 script",
+      "powershell get childitem filtre",
+      "powershell cmdlet objet pipeline",
+      "pwsh powershell dossier fichiers"
+    ],
+    "exemple": "Utilise -LiteralPath et les objets natifs.\nGet-ChildItem -LiteralPath $dossier -File | Sort-Object Length -Descending | Select-Object -First 5 Name, Length"
+  },
+  {
+    "titre": "PHP",
+    "demandes": [
+      "php laravel serveur",
+      "php pdo base requête",
+      "php array fonction",
+      "php symfony formulaire"
+    ],
+    "exemple": "PHP PDO : passe les valeurs par paramètres liés.\n$stmt = $pdo->prepare('SELECT id FROM users WHERE email = :email');\n$stmt->execute(['email' => $email]);\n$id = $stmt->fetchColumn();\nTeste le résultat avec === false."
+  },
+  {
+    "titre": "Kotlin",
+    "demandes": [
+      "kotlin android compose",
+      "kotlin coroutine suspend",
+      "kotlin fun val nullable",
+      "kotlin liste map"
+    ],
+    "exemple": "fun entiers(textes: List<String>): List<Int> = textes.mapNotNull { it.toIntOrNull() }\nGarde les opérations bloquantes hors du thread UI."
+  },
+  {
+    "titre": "Swift",
+    "demandes": [
+      "swift ios swiftui",
+      "swift xcode fonction",
+      "swift optional guard",
+      "swift async apple"
+    ],
+    "exemple": "func entier(_ texte: String?) -> Int? {\n    guard let texte = texte else { return nil }\n    return Int(texte)\n}\nRéserve les mises à jour d'interface au MainActor."
+  },
+  {
+    "titre": "GDScript",
+    "demandes": [
+      "godot gdscript jeu",
+      "godot node personnage",
+      "gdscript signal scène",
+      "godot mouvement velocity"
+    ],
+    "exemple": "Godot 4 :\nextends CharacterBody2D\n@export var speed := 180.0\nfunc _physics_process(_delta: float) -> void:\n    velocity = Input.get_vector('ui_left', 'ui_right', 'ui_up', 'ui_down') * speed\n    move_and_slide()\nLa vitesse est en pixels par seconde."
+  },
+  {
+    "titre": "Dart",
+    "demandes": [
+      "dart flutter widget",
+      "flutter application mobile",
+      "dart future async",
+      "flutter state context"
+    ],
+    "exemple": "Dans un State Flutter après une attente asynchrone, vérifie mounted avant setState.\nfinal data = await load();\nif (!mounted) return;\nsetState(() { items = data; });"
+  },
+  {
+    "titre": "Ruby",
+    "demandes": [
+      "ruby rails activerecord",
+      "ruby méthode tableau",
+      "ruby hash bloc",
+      "ruby gem rspec"
+    ],
+    "exemple": "Ruby 2.7+ :\ndef positifs(valeurs)\n  valeurs.filter_map { |n| n if n.positive? }\nend\nAvec Rails, contrôle les requêtes N+1 et la validation des paramètres."
+  }
+]

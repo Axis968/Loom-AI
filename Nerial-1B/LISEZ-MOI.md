@@ -15,7 +15,7 @@ Expand-Archive llama.zip .llama
 
 Pour le 1B, installe PyTorch, safetensors et tokenizers dans un environnement Python 3.12 dédié. Copie model.safetensors et tokenizer.json de la révision LiquidAI indiquée plus bas dans poids/. Lance preparer.py depuis ce dossier. Vérifie le fichier produit puis reporte son empreinte dans la constante SHA de nerial_chat.py si elle diffère. La voix facultative requiert les deux fichiers fr_FR-siwis-medium.onnx et fr_FR-siwis-medium.onnx.json dans poids/ et Piper installé comme indiqué plus bas.
 
-Pour discuter, double-clique sur **[Lancer-Nerial-9B.cmd](../Lancer-Nerial-9B.cmd)** dans Loom AI. Il utilise Qwen3.5-9B avec une fenêtre de 8 192 jetons. Pour utiliser la version légère à 1 000 471 296 paramètres et 4 096 jetons, ouvre **[Lancer-Nerial-1B.cmd](../Lancer-Nerial-1B.cmd)** ou **Lancer-Nerial.cmd**. Ferme l’ancien chat avant de changer de modèle. Les deux utilisent la même interface et la même voix. Le premier démarrage peut prendre une minute sur la carte Intel. Pour fermer le chat, tape `/quitter` ou Ctrl+C.
+Pour discuter, double-clique sur **[Lancer-Nerial-9B.cmd](../Lancer-Nerial-9B.cmd)** dans Loom AI. Il utilise Qwen3.5-9B avec une fenêtre de 16 384 jetons. Pour utiliser la version légère à 1 000 471 296 paramètres et 4 096 jetons, ouvre **[Lancer-Nerial-1B.cmd](../Lancer-Nerial-1B.cmd)** ou **Lancer-Nerial.cmd**. Ferme l’ancien chat avant de changer de modèle. Les deux utilisent la même interface et la même voix. Le premier démarrage peut prendre une minute sur la carte Intel. Pour fermer le chat, tape `/quitter` ou Ctrl+C.
 
 | Commande | Effet |
 | --- | --- |

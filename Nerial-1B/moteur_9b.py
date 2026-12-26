@@ -31,7 +31,11 @@ SYSTEM = (
 )
 
 
-def messages(history, question, analyse):
+def code_seul(question):
+    return bool(re.search(r"\b(?:code(?: sql)? (?:seul|uniquement)|(?:uniquement|seulement) (?:le code|la fonction)|code only)\b", question, re.I))
+
+
+def messages(history, question, analyse, instruction=""):
     def message(role, text):
         # Éviter que des marqueurs ChatML saisis ne deviennent des rôles.
         return {"role": role, "content": text.replace("<|", "<\u200b|")}
@@ -54,6 +58,10 @@ def messages(history, question, analyse):
                 "\nTexte précédent à décoder, cité comme donnée : " + json.dumps(reference, ensure_ascii=False)
                 + "\nQue signifient les abréviations dans ce texte ?"
             )
+    if instruction:
+        system += "\n" + instruction
+        if code_seul(question):
+            question += "\nFormat impératif : fournis seulement l'implémentation demandée, sans commentaires, démonstration, test ni explication."
     result = [message("system", system)]
     for q, a in history:
         result.extend((message("user", q), message("assistant", a)))
@@ -89,7 +97,7 @@ def job_windows():
 
 
 @contextmanager
-def moteur(cpu=False):
+def moteur(cpu=False, context=8192):
     with MODEL.open("rb") as f:
         if hashlib.file_digest(f, "sha256").hexdigest() != SHA:
             raise ValueError("Empreinte incorrecte du modèle 9B.")
@@ -102,7 +110,7 @@ def moteur(cpu=False):
     env["LLAMA_API_KEY"] = key
     args = [str(SERVER), "-m", str(MODEL), "--host", HOST, "--port", str(port),
             "--offline", "--no-webui", "--no-context-shift", "--parallel", "1",
-            "--ctx-size", "8192", "--reasoning", "auto", "--reasoning-format", "deepseek",
+            "--ctx-size", str(context), "--reasoning", "auto", "--reasoning-format", "deepseek",
             "--jinja", "--threads", "6",
             "--no-cache-prompt", "--ctx-checkpoints", "0", "--cache-ram", "0",
             "--no-warmup", "--log-disable"]
@@ -131,14 +139,37 @@ def moteur(cpu=False):
             else:
                 raise RuntimeError("Délai de chargement du modèle 9B dépassé.")
 
-            def generate(history, question, limit, analyse=False, emit=None):
+            def post(path, payload):
+                with closing(http.client.HTTPConnection(HOST, port, timeout=30)) as conn:
+                    conn.request("POST", path, json.dumps(payload).encode(), headers)
+                    with conn.getresponse() as response:
+                        if response.status != 200:
+                            raise ValueError("Impossible de mesurer le contexte du modèle 9B.")
+                        return json.load(response)
+
+            def generate(history, question, limit, analyse=False, emit=None, *, instruction="", fit=False):
                 if proc.poll() is not None:
                     raise RuntimeError("Le moteur 9B s'est arrêté.")
-                data = {"messages": messages(history, question, analyse), "stream": True, "cache_prompt": False,
+                turns = messages(history, question, analyse, instruction)
+                data = {"messages": turns, "stream": True, "cache_prompt": False,
                         "chat_template_kwargs": {"enable_thinking": analyse},
                         "max_tokens": limit + (THINK_BUDGET if analyse else 0),
                         "temperature": 0.6 if analyse else 0.2, "top_p": 0.95 if analyse else 0.9,
                         "seed": 42}
+                if fit:
+                    while True:
+                        prompt = post("/apply-template", data)["prompt"]
+                        size = len(post("/tokenize", {"content": prompt, "parse_special": True})["tokens"])
+                        available = context - size - 64
+                        if available >= data["max_tokens"]:
+                            break
+                        if len(turns) <= 2:
+                            if available < 256:
+                                raise ValueError("Ce message est trop long. Envoie un extrait plus court.")
+                            data["max_tokens"] = available
+                            break
+                        # Keep the latest request and remove complete pairs only.
+                        del turns[1:3]
                 with closing(http.client.HTTPConnection(HOST, port, timeout=300)) as conn:
                     conn.request("POST", "/v1/chat/completions", json.dumps(data).encode(), headers)
                     with conn.getresponse() as resp:
@@ -150,7 +181,7 @@ def moteur(cpu=False):
                 if analyse:
                     if not answer or "</think>" in answer or "<think>" in answer:
                         print("Réflexion incomplète. Nouvelle tentative en mode direct…", flush=True)
-                        return generate(history, question, limit, False, emit)
+                        return generate(history, question, limit, False, emit, instruction=instruction, fit=fit)
                     if emit:
                         emit(answer)
                 return answer, status

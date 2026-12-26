@@ -120,20 +120,27 @@ def dialogue(generate, opt):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--question", help="Poser une seule question.")
-    parser.add_argument("--max-tokens", type=int, default=384)
+    parser.add_argument("--max-tokens", type=int)
     parser.add_argument("--voix", action="store_true", help="Lire les réponses en français.")
     parser.add_argument("--reflechir", action="store_true")
     parser.add_argument("--modele", choices=["1b", "9b"], default="1b")
     parser.add_argument("--device", choices=["auto", "cpu", "xpu"], default="auto")
     opt = parser.parse_args()
-    if not 1 <= opt.max_tokens <= 1024:
-        parser.error("--max-tokens attend une valeur de 1 à 1024")
+    maximum = 3072 if opt.modele == "9b" else 1024
+    if opt.max_tokens is None:
+        opt.max_tokens = 3072 if opt.modele == "9b" else 384
+    if not 1 <= opt.max_tokens <= maximum:
+        parser.error(f"--max-tokens attend une valeur de 1 à {maximum}")
     if opt.modele == "9b":
         if opt.device == "xpu":
             parser.error("Le mode 9B utilise Vulkan sur Intel. Choisis --device auto ou cpu.")
         from moteur_9b import moteur
         print("Nérial • Chargement local de Qwen3.5-9B…", flush=True)
-        with moteur(cpu=opt.device == "cpu") as generate:
+        from atelier_code import instruction
+        with moteur(cpu=opt.device == "cpu", context=16384) as engine:
+            def generate(history, question, limit, analyse=False, emit=None):
+                return engine(history, question, limit, analyse, emit,
+                              instruction=instruction(question, history), fit=True)
             print("Qwen3.5-9B • Q4_K_M • llama.cpp • hors ligne")
             print("Discussion en mémoire uniquement. Vérifie les réponses importantes.")
             return dialogue(generate, opt)
