@@ -1,5 +1,9 @@
 # Journal des versions
 
+## 26 décembre 2026 : console Nérial 9B Opti V4 (candidate)
+- Deux lanceurs optionnels CPU et Vulkan, réutilisation de contexte hybride avec deux checkpoints, réinitialisation de session et 17 tests sans poids. Les deux lanceurs ont été testés sur Windows ; Studio d’origine inchangé.
+- [Rapport et mesures du banc](docs/benchmarks/2026-12-26-nerial-9b-opti-v4.md) : 54 sorties sur six cas publics répétés, gains ciblés et compromis documentés. Aucune nouvelle quantification, aucun réentraînement et aucun poids redistribué.
+
 ## 24 décembre 2026 : bilan de recherche, sans nouvelle release
 - [Essai RAW-r3 de prose](docs/benchmarks/2026-12-24-nerial-rawr3-prose.md) : 80 étapes exécutées, loss prose −4,3 %, 0/6 dialogue, candidat non promu. comm26 non modifié.
 - [Suite natif, éco et QA étendue](docs/benchmarks/2026-12-24-nerial-eco-qa.md) : +94,0 % de débit sur une série, −37,2 % de RAM, contre-exemples de fidélité documentés ; aucun modèle public ni entraînement.

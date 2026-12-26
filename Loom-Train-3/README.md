@@ -10,6 +10,8 @@ Le navigateur conserve les discussions dans son stockage local par adresse. Le l
 
 Si tu utilises déjà le binaire Studio 0.5, passe `--desktop "chemin\vers\Loom Studio.exe"` au lanceur et choisis le modèle dans les paramètres. Les sources Rust de [Studio 0.6](../loom-studio/README.md) ont leur propre moteur.
 
+La [console Nérial 9B Opti V4](../LISEZ-MOI-NERIAL-9B-OPTI.md) est une option séparée ; elle ne remplace ni l’interface de Studio ni Loom Train.
+
 ## Entraîner le sélecteur d’exemples
 
 Ouvre [Lancer-Loom-Train-3.cmd](../Lancer-Loom-Train-3.cmd). L’interface utilise Tkinter. Chaque fiche associe plusieurs formulations à un exemple de référence. Le corpus initial contient 20 fiches et 80 formulations.

@@ -11,13 +11,17 @@
 | Projet | Disponibilité | Démarrer |
 | --- | --- | --- |
 | **Loom Micro v0.1** | Prototype de complétion MoE, 73,44 M paramètres. Deux experts sur huit par token et par couche. Code et poids publics. | [Guide](docs/LOOM-MICRO-V0.1.md) · [Release](https://github.com/Axis968/Loom-AI-Private/releases/tag/v0.1.0) |
-| **Nérial local 1B et 9B** | Adaptation de LiquidAI et chat Qwen3.5-9B via llama.cpp. Sources Windows, poids à télécharger séparément. | [Installation et utilisation](Nerial-1B/LISEZ-MOI.md) |
+| **Nérial local 1B et 9B** | Adaptation de LiquidAI et chat Qwen3.5-9B via llama.cpp. Sources Windows, poids à télécharger séparément. Console 9B Opti V4 facultative, non intégrée à Studio. | [Installation et utilisation](Nerial-1B/LISEZ-MOI.md) · [Console Opti V4](LISEZ-MOI-NERIAL-9B-OPTI.md) |
 | **Nérial 29,8 M** | Modèle expérimental, poids et tokenizer privés. Code Phase 1 et résultats de recherche distincts. | [État](docs/ETAT-DU-PROJET.md) · [Tests Phase 1](nerial/docs/WINDOWS.md) |
 | **Loom Studio 9B et Loom Train 3.0** | Interface locale, profils conversation et code, entraînement du sélecteur d’exemples. | [Démarrer sur Windows](Loom-Train-3/README.md) |
 | **Loom Studio 0.6** | Sources de l'interface Rust/Iced ; pas d'EXE ni de modèle inclus. Le build public ne génère pas de réponses. | [Compiler](loom-studio/BUILD.md) |
 | **Pilote PDF** | Corpus fictif de 12 PDF, six exemples et banc public. Le pilote Qwen, distinct de Nérial, n'est pas validé. | [Démo](demo-documents/README.md) · [Seuils](docs/PILOTE-DOCUMENTAIRE.md) |
 
-## Derniers résultats · 24 décembre 2026
+## Console 9B Opti V4 · 26 décembre 2026
+
+Candidat expérimental : deux checkpoints de contexte, mêmes poids GGUF Q4_K_M et même fenêtre de 16 384 jetons. Sur deux suivis, environ 94 % des jetons de préfixe sont réutilisés ; en CPU Eco, les latences du premier jeton sur ces suivis baissent d’environ 93 % par rapport au CPU sans cache. La confirmation Vulkan ne montre pas de gain global de débit. L'objectif de −90 % de consommation totale et +90 % de performance de bout en bout sans régression de qualité n'est pas démontré. [Rapport Windows et données publiques](docs/benchmarks/2026-12-26-nerial-9b-opti-v4.md).
+
+## Derniers résultats de recherche 29,8 M · 24 décembre 2026
 
 **Nérial reste expérimental.** RAW r4 et Dialogue r3+ : chacun 0/32 sur le panel récent. Les résultats du panel historique de 40 cas restent séparés. Aucune compétence conversationnelle fiable n'est démontrée.
 
