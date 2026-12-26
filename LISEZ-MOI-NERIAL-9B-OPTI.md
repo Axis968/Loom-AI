@@ -6,7 +6,7 @@ Deux lanceurs Windows facultatifs, installés côte à côte avec le lanceur his
 
 1. Prépare Python 3.12, llama.cpp b13721 Windows x64 et le GGUF conformément au [guide Nérial](Nerial-1B/LISEZ-MOI.md#installation-windows-x64).
 2. Depuis la racine du dépôt, double-clique sur :
-   - [Lancer-Nerial-9B-Opti-CPU.cmd](Lancer-Nerial-9B-Opti-CPU.cmd) : profil CPU Eco expérimental. Intéressant pour les générations longues et les suivis répétés sur la machine testée ; premier prompt long potentiellement plus lent.
+   - [Lancer-Nerial-9B-Opti-CPU.cmd](Lancer-Nerial-9B-Opti-CPU.cmd) : profil CPU Eco expérimental. Accélère certains suivis longs/répétés grâce au cache sur la machine testée ; le débit de décodage n’est pas amélioré et le premier prompt long peut être plus lent.
    - [Lancer-Nerial-9B-Opti.cmd](Lancer-Nerial-9B-Opti.cmd) : sélection automatique du périphérique (Vulkan si retenu par llama.cpp). Aucun gain de débit global n'a été démontré pour ce profil.
 3. Pour revenir au comportement historique, lance [Lancer-Nerial-9B.cmd](Lancer-Nerial-9B.cmd). `/neuf` efface la discussion ; `/quitter` termine le moteur.
 

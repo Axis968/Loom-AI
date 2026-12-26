@@ -10,7 +10,7 @@
 
 | Projet | Disponibilité | Démarrer |
 | --- | --- | --- |
-| **Loom Micro v0.1** | Prototype de complétion MoE, 73,44 M paramètres. Deux experts sur huit par token et par couche. Code et poids publics. | [Guide](docs/LOOM-MICRO-V0.1.md) · [Release](https://github.com/Axis968/Loom-AI-Private/releases/tag/v0.1.0) |
+| **Loom Micro v0.1** | Prototype de complétion MoE, 73,44 M paramètres. Deux experts sur huit par token et par couche. Code historique public ; poids et tokenizer transférés dans Loom Models (accès privé). | [Guide](docs/LOOM-MICRO-V0.1.md) · [Release](https://github.com/Loom-Inc/Loom-AI/releases/tag/v0.1.0) |
 | **Nérial local 1B et 9B** | Adaptation de LiquidAI et chat Qwen3.5-9B via llama.cpp. Sources Windows, poids à télécharger séparément. Console 9B Opti V4 facultative, non intégrée à Studio. | [Installation et utilisation](Nerial-1B/LISEZ-MOI.md) · [Console Opti V4](LISEZ-MOI-NERIAL-9B-OPTI.md) |
 | **Nérial 29,8 M** | Modèle expérimental, poids et tokenizer privés. Code Phase 1 et résultats de recherche distincts. | [État](docs/ETAT-DU-PROJET.md) · [Tests Phase 1](nerial/docs/WINDOWS.md) |
 | **Loom Studio 9B et Loom Train 3.0** | Interface locale, profils conversation et code, entraînement du sélecteur d’exemples. | [Démarrer sur Windows](Loom-Train-3/README.md) |
@@ -20,6 +20,10 @@
 ## Console 9B Opti V4 · 26 décembre 2026
 
 Candidat expérimental : deux checkpoints de contexte, mêmes poids GGUF Q4_K_M et même fenêtre de 16 384 jetons. Sur deux suivis, environ 94 % des jetons de préfixe sont réutilisés ; en CPU Eco, les latences du premier jeton sur ces suivis baissent d’environ 93 % par rapport au CPU sans cache. La confirmation Vulkan ne montre pas de gain global de débit. L'objectif de −90 % de consommation totale et +90 % de performance de bout en bout sans régression de qualité n'est pas démontré. [Rapport Windows et données publiques](docs/benchmarks/2026-12-26-nerial-9b-opti-v4.md).
+
+### Suivi interne — 26 décembre 2026
+
+V4 demeure la dernière console 9B publique, facultative et distincte de Studio. À poids et contexte inchangés, les essais internes Windows ont montré des débits GPU très variables sur les exécutions exploratoires (moins de 1 à environ 35 jetons/s). Des passages rapides existent aussi avec la référence : aucun nouveau profil GPU n'est validé. Un prototype privé a réussi 25 tests simulés et un test réel de démarrage avec sélection du CPU après un contrôle GPU insuffisant ; cela ne valide pas toute la qualité ni la stabilité à long terme. Les évaluations complémentaires de qualité sont en cours. Aucun objectif global de −90 % de mémoire ou de +90 % de performance de bout en bout n'est démontré ; l'énergie n'a pas été mesurée. Aucun nouvel entraînement des poids ni gain d'intelligence 9B n'est annoncé. Le modèle 29,8 M de Loom AI est un chantier distinct. Le code existant reste accessible sous ses licences actuelles ; les nouveaux développements et poids restent privés.
 
 ## Derniers résultats de recherche 29,8 M · 24 décembre 2026
 
@@ -35,7 +39,7 @@ Candidat expérimental : deux checkpoints de contexte, mêmes poids GGUF Q4_K_M 
 
 ## Démarrer sans poids privés
 
-- [Loom Micro](docs/LOOM-MICRO-V0.1.md) : télécharger les fichiers de la seule release actuelle et suivre le guide.
+- [Loom Micro](docs/LOOM-MICRO-V0.1.md) : tester le code source ; la release ne contient plus les poids. Pour générer avec le checkpoint historique, un accès autorisé à Loom Models est nécessaire.
 - [Nérial Phase 1](nerial/docs/WINDOWS.md) : exécuter les tests du code, sans télécharger de poids.
 - [Loom Studio](loom-studio/BUILD.md) : depuis un clone, lancer `cd loom-studio`, puis `cargo run --locked` avec Rust/Cargo installés.
 

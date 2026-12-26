@@ -5,7 +5,7 @@
 Prévoir Git et Python 3.12 x64. Ce parcours reproduit les dépendances CPU utilisées en CI ; la référence épinglée ci-dessous contient le code de Phase 1. Aucun tag Nérial, compte GitHub, fichier `initial.pt` ou outil `gh` n’est requis pour les tests. L’environnement Python de Micro reste indépendant.
 
 ~~~powershell
-git clone https://github.com/Axis968/Loom-AI.git
+git clone https://github.com/Loom-Inc/Loom-AI.git
 Set-Location Loom-AI
 git switch --detach b479373bfc0a7a88c4421464e323c515664494a0
 if ($LASTEXITCODE -ne 0) { throw 'Révision Phase 1 introuvable' }
