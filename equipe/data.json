@@ -183,11 +183,33 @@
    "date": "2026-12-21",
    "kind": "Version",
    "title": "Loom Micro v0.1 est publié",
-   "body": "Prototype MoE de 73,44 M de paramètres, avec 2 experts actifs sur 8. Le code et les poids sont publics.",
+   "body": "Prototype MoE de 73,44 M de paramètres, avec 2 experts actifs sur 8.",
    "url": "https://github.com/Loom-Inc/Loom-AI/commit/592d101",
    "author": "",
    "pinned": false,
    "at": 1
+  },
+  {
+   "id": "c-454b9ea",
+   "at": 8,
+   "author": "Axis968",
+   "date": "2026-12-26",
+   "kind": "Annonce",
+   "pinned": false,
+   "url": "https://github.com/Loom-Inc/Loom-AI/commit/454b9ea",
+   "title": "Les poids de Loom Micro v0.1 passent en accès privé",
+   "body": "Il faut un accès autorisé au dépôt privé Loom Models pour générer du texte. Le code déjà publié reste public sous ses licences actuelles."
+  },
+  {
+   "id": "c-b1aaec9",
+   "at": 7,
+   "author": "MiniAxis",
+   "date": "2026-12-26",
+   "kind": "Version",
+   "pinned": false,
+   "url": "https://github.com/Loom-Inc/Loom-AI/commit/b1aaec9",
+   "title": "Console Nérial 9B Opti V4 : suivis plus rapides, pas de gain global démontré",
+   "body": "Deux lanceurs Windows facultatifs réutilisent le contexte. En CPU Eco, le premier jeton de deux suivis arrive environ 93 % plus vite que sans cache, mais le décodage ralentit de 13,1 %. Mesuré sur un seul PC et six cas synthétiques."
   }
  ],
  "goals": [
